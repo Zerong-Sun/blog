@@ -1,9 +1,11 @@
 ---
 title: "欧盟正在向中国发起新的贸易战吗？"
+titleEn: "Is the EU Starting a New Trade War with China?"
 date: "2026-05-31"
 tags:
   - "note"
 description: "伴随2025年欧盟对华货物贸易逆差接近3600亿欧元，中欧关系正进入新的贸易冲突阶段——未必是全面贸易战，但贸易防御的制度化已清晰可见。"
+descriptionEn: "With the EU's goods-trade deficit with China near €360 billion in 2025, EU–China relations are entering a new phase of trade conflict—not necessarily a full trade war, but institutionalized trade defense is now unmistakable."
 image: "/images/covers/2026-05-31-eu-china-trade-war.jpg"
 category: "essay"
 ---

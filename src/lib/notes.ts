@@ -3,6 +3,22 @@ import type { CategoryKey } from './locale';
 
 export type Note = CollectionEntry<'notes'>;
 
+export function localizedNote(note: Note, locale: 'zh' | 'en'): Note['data'] & { title: string; description?: string } {
+  const d = note.data;
+  if (locale === 'en') {
+    return {
+      ...d,
+      title: d.titleEn ?? d.title,
+      description: d.descriptionEn ?? d.description,
+    };
+  }
+  return {
+    ...d,
+    title: d.titleZh ?? d.title,
+    description: d.descriptionZh ?? d.description,
+  };
+}
+
 export async function getAllNotes(): Promise<Note[]> {
   const notes = await getCollection('notes', ({ data }) => !data.draft);
   return notes.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());

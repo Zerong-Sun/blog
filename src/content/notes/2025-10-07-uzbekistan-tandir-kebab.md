@@ -1,11 +1,13 @@
 ---
 title: "罕为人知的乌兹别克瑰宝：坦德尔烤肉"
+titleEn: "Uzbekistan's Hidden Gem: Tandir Kebab"
 date: "2025-10-07"
 tags:
   - "乌兹别克斯坦"
   - "中亚"
   - "美食"
 description: "在乌兹别克斯坦旅游部官网一个不起眼的角落发现坦德尔烤肉，于城郊半地下小店尝到炭火、杜松与羊脂交织出的野性奶香。"
+descriptionEn: "Discovered tandir kebab in a corner of Uzbekistan's tourism ministry site and tasted charcoal, juniper, and lamb-fat richness at a half-basement shop on the city's edge."
 image: "/images/covers/2025-10-07-uzbekistan-tandir-kebab.jpg"
 category: "food"
 ---

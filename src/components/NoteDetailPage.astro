@@ -11,6 +11,7 @@ import {
   getRelatedNotes,
   formatDate,
   readingTime,
+  localizedNote,
 } from '../lib/notes';
 import { t, localePath, type Locale } from '../lib/locale';
 import type { CollectionEntry } from 'astro:content';
@@ -22,6 +23,7 @@ interface Props {
 
 const { note, locale } = Astro.props;
 const ui = t(locale);
+const data = localizedNote(note, locale);
 const { Content, headings } = await note.render();
 const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 const { prev, next } = await getAdjacentNotes(note);
@@ -31,8 +33,8 @@ const dateStr = formatDate(note.data.date, locale);
 ---
 
 <BaseLayout
-  title={note.data.title}
-  description={note.data.description ?? note.data.title}
+  title={data.title}
+  description={data.description ?? data.title}
   image={note.data.image}
   locale={locale}
 >
@@ -46,10 +48,10 @@ const dateStr = formatDate(note.data.date, locale);
             <div class="mb-4"><CategoryBadge tag={note.data.tags[0]} locale={locale} size="md" /></div>
           ) : null
         }
-        <h1 class="heading-xl mb-4">{note.data.title}</h1>
+        <h1 class="heading-xl mb-4">{data.title}</h1>
         {
-          note.data.description && (
-            <p class="text-lg text-ink-muted leading-relaxed mb-5">{note.data.description}</p>
+          data.description && (
+            <p class="text-lg text-ink-muted leading-relaxed mb-5">{data.description}</p>
           )
         }
         <DatePlate date={dateStr} location={note.data.location} readingMinutes={mins} locale={locale} />

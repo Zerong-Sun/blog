@@ -1,10 +1,12 @@
 ---
 title: "Reservoir Computing Networks in Ion Memristor Devices"
+titleZh: "离子忆阻器件中的储层计算网络"
 date: "2024-06-04"
 tags:
   - "research"
   - "neuromorphic"
 description: "Outline of ion memristor reservoir computing—RC basics, hardware implementation, and outlook."
+descriptionZh: "离子忆阻储层计算概述——RC 基础、硬件实现与展望。"
 image: "/images/covers/2024-06-04-ion-memristor-reservoir-computing-notes.jpg"
 ---
 

@@ -1,10 +1,12 @@
 ---
 title: "双血输入函数动态 PET：肝炎与肺癌诊断中的定量建模方法"
+titleEn: "Dual-Blood Input Function Dynamic PET: Quantitative Modeling in Hepatitis and Lung Cancer Diagnosis"
 date: "2024-11-19"
 tags:
   - "research"
   - "pet"
 description: "DBIF 动态 PET 在肝脏炎症与肺肿瘤药代动力学建模中的概念、方法与临床意义。"
+descriptionEn: "Concepts, methods, and clinical relevance of dual-blood-input-function dynamic PET for modeling liver inflammation and lung tumor pharmacokinetics."
 image: "/images/covers/2024-11-19-dual-blood-input-function-dynamic-pet.jpg"
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "以“相互依赖武器化”为框架，看中美在算力与网络结构性权力的攻防"
+titleEn: "Weaponized Interdependence: Sino–U.S. Competition over Computing Power and Network Structural Power"
 date: "2025-12-11"
 tags:
   - "finalreport"

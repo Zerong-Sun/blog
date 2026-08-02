@@ -1,5 +1,6 @@
 ---
 title: "泡泡玛特：工业基底与文化溢价"
+titleEn: "Pop Mart: Industrial Foundations and Cultural Premium"
 date: "2025-05-23"
 tags: []
 image: "/images/covers/2025-05-23-popmart-industrial-culture.jpg"

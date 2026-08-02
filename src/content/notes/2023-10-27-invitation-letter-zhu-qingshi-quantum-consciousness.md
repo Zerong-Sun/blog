@@ -1,10 +1,12 @@
 ---
 title: "邀请朱清时院士在《医学神经生物学》课程分享量子与意识的关系"
+titleEn: "Invitation Letter: Zhu Qingshi on Quantum Mechanics and Consciousness"
 date: "2023-10-27"
 tags:
   - "letter"
   - "academia"
 description: "2023 年致朱清时院士的课程讲座邀请信，探讨量子力学与意识的关系。"
+descriptionEn: "A 2023 course lecture invitation to Academician Zhu Qingshi, exploring the relationship between quantum mechanics and consciousness."
 image: "/images/covers/2023-10-27-invitation-letter-zhu-qingshi-quantum-consciousness.jpg"
 ---
 

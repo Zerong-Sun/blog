@@ -1,11 +1,13 @@
 ---
 title: "香港深井：裕记烧鹅"
+titleEn: "Sham Tseng, Hong Kong: Yu Kee Roast Goose"
 date: "2026-01-10"
 tags:
   - "香港"
   - "广东"
   - "美食"
 description: "特意去香港深井村吃裕记烧鹅——深井烧鹅的名分、炭火与冰鲜鹅，以及那一口沉在肉里的炭香。"
+descriptionEn: "A trip to Sham Tseng village for Yu Kee's roast goose—its reputation, charcoal fire, chilled goose, and that charcoal aroma sunk deep in the meat."
 image: "/images/covers/2026-01-10-sham-tseng-yue-kee-roast-goose.jpg"
 category: "food"
 ---

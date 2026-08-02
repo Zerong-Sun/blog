@@ -6,9 +6,13 @@ const notes = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    titleZh: z.string().optional(),
+    titleEn: z.string().optional(),
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     description: z.string().optional(),
+    descriptionZh: z.string().optional(),
+    descriptionEn: z.string().optional(),
     image: z.string().optional(),
     location: z.string().optional(),
     category: z.enum(categories).optional(),

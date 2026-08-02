@@ -7,6 +7,7 @@ export const site = {
   hero: {
     photo: '/images/covers/2026-03-06-tanzania-kilimanjaro.jpg',
     location: 'Kilimanjaro',
+    locationZh: '乞力马扎罗',
     date: '2026.03',
   },
 
@@ -44,22 +45,29 @@ export const site = {
     visited: 'Central Asia, East Africa, South China coast',
     learning: 'De novo protein design workflows',
   },
+  nowZh: {
+    reading: '蛋白设计论文与旅行写作',
+    making: '香料手册笔记和这个网站',
+    listening: '城市氛围音乐播放列表',
+    visited: '中亚、东非、华南海岸',
+    learning: '从头设计蛋白的工作流',
+  },
 
   photos: [
-    { src: '/images/covers/2025-05-23-nepal-kathmandu-mbc.jpg', location: 'Nepal', date: '2024.10', alt: 'MBC trail' },
-    { src: '/images/covers/2025-10-07-uzbekistan-tandir-kebab.jpg', location: 'Uzbekistan', date: '2025.10', alt: 'Tandir kebab' },
-    { src: '/images/covers/2026-03-06-tanzania-kilimanjaro.jpg', location: 'Tanzania', date: '2026.03', alt: 'Kilimanjaro' },
-    { src: '/images/covers/2026-01-10-sham-tseng-yue-kee-roast-goose.jpg', location: 'Hong Kong', date: '2026.01', alt: 'Roast goose' },
-    { src: '/images/covers/2025-05-23-shantou-chi-chi-chi.jpg', location: 'Shantou', date: '2025.05', alt: 'Chi chi chi' },
-    { src: '/images/covers/2025-05-23-byd-cairo.jpg', location: 'Cairo', date: '2025.05', alt: 'BYD taxi' },
+    { src: '/images/covers/2025-05-23-nepal-kathmandu-mbc.jpg', location: 'Nepal', locationZh: '尼泊尔', date: '2024.10', alt: 'MBC trail' },
+    { src: '/images/covers/2025-10-07-uzbekistan-tandir-kebab.jpg', location: 'Uzbekistan', locationZh: '乌兹别克斯坦', date: '2025.10', alt: 'Tandir kebab' },
+    { src: '/images/covers/2026-03-06-tanzania-kilimanjaro.jpg', location: 'Tanzania', locationZh: '坦桑尼亚', date: '2026.03', alt: 'Kilimanjaro' },
+    { src: '/images/covers/2026-01-10-sham-tseng-yue-kee-roast-goose.jpg', location: 'Hong Kong', locationZh: '香港', date: '2026.01', alt: 'Roast goose' },
+    { src: '/images/covers/2025-05-23-shantou-chi-chi-chi.jpg', location: 'Shantou', locationZh: '汕头', date: '2025.05', alt: 'Chi chi chi' },
+    { src: '/images/covers/2025-05-23-byd-cairo.jpg', location: 'Cairo', locationZh: '开罗', date: '2025.05', alt: 'BYD taxi' },
   ],
 
   timeline: [
-    { year: '2022', title: 'Started undergraduate at SUSTech', place: 'Shenzhen' },
-    { year: '2024', title: 'UC Berkeley BISP semester', place: 'Berkeley' },
-    { year: '2024', title: 'Neuro-inspired materials & protein design labs', place: 'SUSTech / JHU' },
-    { year: '2025', title: 'Central Asia travel & food notes', place: 'Uzbekistan' },
-    { year: '2026', title: 'Kilimanjaro trek & spice handbook', place: 'Tanzania' },
+    { year: '2022', title: 'Started undergraduate at SUSTech', titleZh: '在南方科技大学开始本科', place: 'Shenzhen', placeZh: '深圳' },
+    { year: '2024', title: 'UC Berkeley BISP semester', titleZh: '加州大学伯克利分校 BISP 学期', place: 'Berkeley', placeZh: '伯克利' },
+    { year: '2024', title: 'Neuro-inspired materials & protein design labs', titleZh: '神经启发材料与蛋白设计实验室', place: 'SUSTech / JHU', placeZh: '南科大 / JHU' },
+    { year: '2025', title: 'Central Asia travel & food notes', titleZh: '中亚旅行与美食笔记', place: 'Uzbekistan', placeZh: '乌兹别克斯坦' },
+    { year: '2026', title: 'Kilimanjaro trek & spice handbook', titleZh: '乞力马扎罗徒步与香料手册', place: 'Tanzania', placeZh: '坦桑尼亚' },
   ],
 
   interests: [

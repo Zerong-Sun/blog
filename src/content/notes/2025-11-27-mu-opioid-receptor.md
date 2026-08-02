@@ -1,5 +1,6 @@
 ---
 title: "Mu-Opioid Receptor Preference and Selectivity Mechanisms"
+titleZh: "μ-阿片受体偏好与选择性的机制"
 date: "2025-11-27"
 tags:
   - "neuroscience"

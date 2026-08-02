@@ -1,5 +1,6 @@
 ---
 title: "尼泊尔：加都和MBC"
+titleEn: "Nepal: Kathmandu and the MBC Trail"
 date: "2025-05-23"
 tags:
   - "travel"

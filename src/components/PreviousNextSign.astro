@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { localizedNote } from '../lib/notes';
 import { t, type Locale } from '../lib/locale';
 
 interface Props {
@@ -11,6 +12,8 @@ interface Props {
 const { prev, next, locale = 'zh' } = Astro.props;
 const ui = t(locale);
 const prefix = locale === 'en' ? '/en' : '';
+const prevTitle = prev ? localizedNote(prev, locale).title : '';
+const nextTitle = next ? localizedNote(next, locale).title : '';
 ---
 
 <nav class="grid sm:grid-cols-2 gap-4 my-10" aria-label={ui.notes.prev}>
@@ -24,7 +27,7 @@ const prefix = locale === 'en' ? '/en' : '';
         <span class="btn-arrow" aria-hidden="true">◀</span>
         <span class="text-left min-w-0">
           <span class="block text-[10px] uppercase tracking-wider opacity-80">{ui.notes.prev}</span>
-          <span class="line-clamp-1">{prev.data.title}</span>
+          <span class="line-clamp-1">{prevTitle}</span>
         </span>
       </a>
     ) : (
@@ -36,7 +39,7 @@ const prefix = locale === 'en' ? '/en' : '';
       <a href={`${prefix}/notes/${next.slug}/`} class="sign-btn justify-between sm:justify-self-end">
         <span class="text-right min-w-0">
           <span class="block text-[10px] uppercase tracking-wider opacity-80">{ui.notes.next}</span>
-          <span class="line-clamp-1">{next.data.title}</span>
+          <span class="line-clamp-1">{nextTitle}</span>
         </span>
         <span class="btn-arrow" aria-hidden="true">▶</span>
       </a>

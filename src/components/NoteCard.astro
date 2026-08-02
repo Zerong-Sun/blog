@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import CategoryBadge from './CategoryBadge.astro';
 import DatePlate from './DatePlate.astro';
-import { formatDate, readingTime } from '../lib/notes';
+import { formatDate, readingTime, localizedNote } from '../lib/notes';
 import type { Locale } from '../lib/locale';
 
 interface Props {
@@ -16,6 +16,7 @@ interface Props {
 const { note, variant = 'wood', featured = false, body = '', locale = 'zh' } = Astro.props;
 const mins = readingTime(body || note.data.description || note.data.title);
 const dateStr = formatDate(note.data.date, locale);
+const data = localizedNote(note, locale);
 
 const variantClass =
   variant === 'sign'
@@ -66,18 +67,18 @@ const noteHref = locale === 'en' ? `/en/notes/${note.slug}/` : `/notes/${note.sl
         variant === 'sign' && 'text-white',
       ]}
     >
-      {note.data.title}
+      {data.title}
     </h3>
 
     {
-      note.data.description && (
+      data.description && (
         <p
           class:list={[
             'text-sm leading-relaxed mb-4 flex-1 line-clamp-3 min-h-0',
             variant === 'sign' ? 'text-white/85' : 'text-ink-muted',
           ]}
         >
-          {note.data.description}
+          {data.description}
         </p>
       )
     }

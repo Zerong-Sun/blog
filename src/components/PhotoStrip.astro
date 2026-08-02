@@ -42,7 +42,7 @@ const widths = ['w-56', 'w-72', 'w-64', 'w-80', 'w-60', 'w-72'];
             loading="lazy"
           />
           <figcaption class="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-250 bg-forest/90 text-paper px-3 py-2 font-ui text-xs flex justify-between gap-2">
-            <span>{photo.location}</span>
+            <span>{locale === 'zh' && photo.locationZh ? photo.locationZh : photo.location}</span>
             <span class="text-mustard">{photo.date}</span>
           </figcaption>
         </figure>

@@ -3,13 +3,21 @@ interface Item {
   year: string;
   title: string;
   place: string;
+  titleZh?: string;
+  placeZh?: string;
 }
 
 interface Props {
   items: Item[];
+  locale?: 'zh' | 'en';
 }
 
-const { items } = Astro.props;
+const { items, locale = 'en' } = Astro.props;
+const localized = items.map((item) => ({
+  year: item.year,
+  title: locale === 'zh' && item.titleZh ? item.titleZh : item.title,
+  place: locale === 'zh' && item.placeZh ? item.placeZh : item.place,
+}));
 ---
 
 <ol class="relative pl-2 md:pl-4 space-y-8">
@@ -31,7 +39,7 @@ const { items } = Astro.props;
   </svg>
 
   {
-    items.map((item, i) => (
+    localized.map((item, i) => (
       <li class="relative flex gap-4 md:gap-6 timeline-node" data-assemble data-delay={String((i % 5) + 1)}>
         <div class="relative z-10 shrink-0 w-14 md:w-16">
           <span class="metal-plate !px-1.5 !text-[10px] justify-center w-full">{item.year}</span>

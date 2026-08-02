@@ -9,6 +9,10 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = t(locale);
+const hero = {
+  location: locale === 'zh' ? site.hero.locationZh : site.hero.location,
+  date: site.hero.date,
+};
 ---
 
 <section class="container-page section-pad">
@@ -24,7 +28,7 @@ const ui = t(locale);
         <div class="absolute bottom-8 left-4 flex flex-wrap gap-2 z-10" data-assemble data-effect="stick" data-delay="2">
           <span class="metal-plate">{site.hero.date}</span>
           <span class="font-ui text-xs font-bold px-2 py-1 bg-brick text-white border border-ink rounded-small">
-            ⌖ {site.hero.location}
+            ⌖ {hero.location}
           </span>
         </div>
       </div>

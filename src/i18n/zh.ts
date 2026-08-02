@@ -62,6 +62,40 @@ export const ui = {
       working: '正在完成',
     },
   },
+  resume: {
+    educationTitle: '教育背景',
+    experienceTitle: '科研经历',
+    highlightsTitle: '奖项与亮点',
+    education: [
+      {
+        title: '南方科技大学',
+        body: '生物医学工程 本科 · 2022.09 – 2026.06（预计）<br />专业 GPA：3.92/4.0 · 排名 5/68',
+      },
+      {
+        title: '加州大学伯克利分校 BISP',
+        body: '2024.01 – 2024.05 · GPA 4.0/4.0',
+      },
+    ],
+    experience: [
+      {
+        title: 'Lin Lab，约翰霍普金斯大学',
+        body: '<em>2025.06 – 2025.09</em> — 蛋白质晶体体系；RFdiffusion、ProteinMPNN、AlphaFold、Rosetta。',
+      },
+      {
+        title: '可编程生物材料设计实验室，南方科技大学',
+        body: '<em>2024.08 – 至今</em> — 计算蛋白与 RNA 支架设计。',
+      },
+      {
+        title: '神经启发材料与器件实验室，南方科技大学',
+        body: '<em>2023.07 – 2024.07</em> — 离子神经元器件；基于忆阻器的储层计算。',
+      },
+    ],
+    highlights: [
+      '英国生物奥林匹克竞赛金牌；BioOlympiad Initiative USA-China 金奖',
+      '全国中学生生物学联赛一等奖（2021）',
+      '海报：基于离子忆阻器的储层计算（2024 中国生物医学工程大会）',
+    ],
+  },
   footer: {
     contact: '联系',
     subscribe: '链接',

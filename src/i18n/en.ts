@@ -64,6 +64,40 @@ export const ui: UiDict = {
       working: 'Working on',
     },
   },
+  resume: {
+    educationTitle: 'Education',
+    experienceTitle: 'Experience',
+    highlightsTitle: 'Highlights',
+    education: [
+      {
+        title: 'Southern University of Science and Technology (SUSTech)',
+        body: 'B.S. Biomedical Engineering · Sep 2022 – Jun 2026 (expected)<br />Major GPA: 3.92/4.0 · Rank 5/68',
+      },
+      {
+        title: 'UC Berkeley, BISP',
+        body: 'Jan 2024 – May 2024 · GPA 4.0/4.0',
+      },
+    ],
+    experience: [
+      {
+        title: 'Lin Lab, Johns Hopkins University',
+        body: '<em>Jun 2025 – Sep 2025</em> — Protein crystal systems; RFdiffusion, ProteinMPNN, AlphaFold, Rosetta.',
+      },
+      {
+        title: 'Programmable Biomaterials Design Lab, SUSTech',
+        body: '<em>Aug 2024 – Present</em> — Computational protein and RNA scaffold design.',
+      },
+      {
+        title: 'Neuro-inspired Materials & Devices Lab, SUSTech',
+        body: '<em>Jul 2023 – Jul 2024</em> — Ionic neuron devices; memristor-based reservoir computing.',
+      },
+    ],
+    highlights: [
+      'Gold medals: British Biology Olympiad; BioOlympiad Initiative USA-China',
+      'First Prize: China National Biology Olympiad (2021)',
+      'Poster: Ionic Memristor-based Reservoir Computing (2024 China BME Conference)',
+    ],
+  },
   footer: {
     contact: 'Contact',
     subscribe: 'Links',

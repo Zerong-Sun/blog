@@ -1,5 +1,6 @@
 ---
 title: "60种世界地区香料与烹饪方法搭配手册"
+titleEn: "A Field Guide to 60 World Spices and How to Cook with Them"
 date: "2026-07-30"
 tags:
   - "美食"
@@ -7,6 +8,7 @@ tags:
   - "备餐"
   - "烹饪"
 description: "60种世界风味的低盐家庭试做框架：香料搭配、烹调逻辑与500克食材参考配比，附通用火候、盐量换算与资料索引。"
+descriptionEn: "A low-salt home-cooking framework for 60 world cuisines: spice pairings, cooking logic, and 500g reference ratios, with heat guides, salt conversion, and a source index."
 image: "/images/covers/2026-07-30-world-spice-cooking-handbook.jpg"
 category: "cooking"
 ---

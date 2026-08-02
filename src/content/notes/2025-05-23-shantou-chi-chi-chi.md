@@ -1,5 +1,6 @@
 ---
 title: "汕头：吃吃吃"
+titleEn: "Shantou: Eat, Eat, Eat"
 date: "2025-05-23"
 tags:
   - "潮汕"

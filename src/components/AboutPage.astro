@@ -11,6 +11,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = t(locale);
+const now = locale === 'zh' ? site.nowZh : site.now;
 
 const colorMap: Record<string, string> = {
   brick: 'bg-brick text-white',
@@ -40,31 +41,35 @@ const colorMap: Record<string, string> = {
     </div>
 
     <div class="max-w-content mb-16 prose">
-      <h2>Education</h2>
-      <h3>Southern University of Science and Technology (SUSTech)</h3>
-      <p>B.S. Biomedical Engineering · Sep 2022 – Jun 2026 (expected)<br />Major GPA: 3.92/4.0 · Rank 5/68</p>
-      <h3>UC Berkeley, BISP</h3>
-      <p>Jan 2024 – May 2024 · GPA 4.0/4.0</p>
+      <h2>{ui.resume.educationTitle}</h2>
+      {
+        ui.resume.education.map((item) => (
+          <>
+            <h3>{item.title}</h3>
+            <p set:html={item.body} />
+          </>
+        ))
+      }
 
-      <h2>Experience</h2>
-      <h3>Lin Lab, Johns Hopkins University</h3>
-      <p><em>Jun 2025 – Sep 2025</em> — Protein crystal systems; RFdiffusion, ProteinMPNN, AlphaFold, Rosetta.</p>
-      <h3>Programmable Biomaterials Design Lab, SUSTech</h3>
-      <p><em>Aug 2024 – Present</em> — Computational protein and RNA scaffold design.</p>
-      <h3>Neuro-inspired Materials & Devices Lab, SUSTech</h3>
-      <p><em>Jul 2023 – Jul 2024</em> — Ionic neuron devices; memristor-based reservoir computing.</p>
+      <h2>{ui.resume.experienceTitle}</h2>
+      {
+        ui.resume.experience.map((item) => (
+          <>
+            <h3>{item.title}</h3>
+            <p set:html={item.body} />
+          </>
+        ))
+      }
 
-      <h2>Highlights</h2>
+      <h2>{ui.resume.highlightsTitle}</h2>
       <ul>
-        <li>Gold medals: British Biology Olympiad; BioOlympiad Initiative USA-China</li>
-        <li>First Prize: China National Biology Olympiad (2021)</li>
-        <li>Poster: Ionic Memristor-based Reservoir Computing (2024 China BME Conference)</li>
+        {ui.resume.highlights.map((item) => <li>{item}</li>)}
       </ul>
     </div>
 
     <div class="mb-16" data-assemble>
       <h2 class="heading-lg mb-6">{ui.sections.timeline}</h2>
-      <RouteTimeline items={[...site.timeline]} />
+      <RouteTimeline items={[...site.timeline]} locale={locale} />
     </div>
 
     <div class="mb-16" data-assemble>
@@ -89,10 +94,10 @@ const colorMap: Record<string, string> = {
       <div class="bg-board border-2 border-ink p-6" data-assemble>
         <h2 class="heading-md mb-4">{ui.sections.status}</h2>
         <ul class="space-y-3 font-ui text-sm">
-          <li><strong>{ui.about.status.location}:</strong> Shenzhen</li>
-          <li><strong>{ui.about.status.focus}:</strong> {site.now.making}</li>
-          <li><strong>{ui.about.status.learning}:</strong> {site.now.learning}</li>
-          <li><strong>{ui.about.status.working}:</strong> {site.now.reading}</li>
+          <li><strong>{ui.about.status.location}:</strong> {locale === 'zh' ? '深圳' : 'Shenzhen'}</li>
+          <li><strong>{ui.about.status.focus}:</strong> {now.making}</li>
+          <li><strong>{ui.about.status.learning}:</strong> {now.learning}</li>
+          <li><strong>{ui.about.status.working}:</strong> {now.reading}</li>
         </ul>
       </div>
       <div class="bg-paper border-2 border-ink p-6 flex flex-col justify-between" data-assemble data-delay="2">

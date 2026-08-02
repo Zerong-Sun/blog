@@ -1,11 +1,13 @@
 ---
 title: "高反备药备忘录"
+titleEn: "Altitude Sickness Medication Memo"
 date: "2026-06-02"
 tags:
   - "户外"
   - "用药"
   - "健康"
 description: "高海拔出行前的备药与行动备忘：核心原则、处方药与非处方药清单、用药规则，以及出发前检查项。"
+descriptionEn: "A pre-trip memo on medications and actions for high altitude: core principles, Rx and OTC lists, dosing rules, and pre-departure checks."
 image: "/images/covers/2026-06-02-altitude-sickness-medication-memo.jpg"
 ---
 

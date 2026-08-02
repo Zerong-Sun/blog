@@ -8,13 +8,14 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = t(locale);
+const now = locale === 'zh' ? site.nowZh : site.now;
 
 const rows = [
-  { label: ui.now.reading, value: site.now.reading },
-  { label: ui.now.making, value: site.now.making },
-  { label: ui.now.listening, value: site.now.listening },
-  { label: ui.now.visited, value: site.now.visited },
-  { label: ui.now.learning, value: site.now.learning },
+  { label: ui.now.reading, value: now.reading },
+  { label: ui.now.making, value: now.making },
+  { label: ui.now.listening, value: now.listening },
+  { label: ui.now.visited, value: now.visited },
+  { label: ui.now.learning, value: now.learning },
 ];
 ---
 

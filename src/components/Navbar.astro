@@ -28,6 +28,9 @@ function isActive(href: string) {
 }
 
 const colorCycle = ['brick', 'sky', 'moss', 'mustard', 'lilac', 'teal'];
+
+// 切换按钮:链接到"工作"站点(blue-engraving, 部署在 /work/)
+const workSiteHref = '/work/';
 ---
 
 <header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-sm border-b-2 border-ink/10">
@@ -58,10 +61,25 @@ const colorCycle = ['brick', 'sky', 'moss', 'mustard', 'lilac', 'teal'];
           </a>
         ))
       }
+      <a
+        href={workSiteHref}
+        class="sign-nav-item sign-nav-item--teal work-site-link"
+        title="Work site (Bigo)"
+      >
+        <span class="sign-arrow" aria-hidden="true">▸</span>
+        Work
+      </a>
       <LanguageSwitcher locale={locale} class="ml-2" />
     </nav>
 
     <div class="flex items-center gap-2 lg:hidden">
+      <a
+        href={workSiteHref}
+        class="sign-btn sign-btn--teal !py-2 !px-3 !text-sm"
+        title="Work site (Bigo)"
+      >
+        Work <span class="btn-arrow" aria-hidden="true">↗</span>
+      </a>
       <LanguageSwitcher locale={locale} />
       <button
         type="button"

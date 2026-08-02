@@ -1,10 +1,12 @@
 ---
 title: "真诚才是必杀技：罗伯特·艾格如何杀出重围"
+titleEn: "Sincerity as a Superpower: How Robert Iger Cut Through"
 date: "2023-11-01"
 tags:
   - "essay"
   - "leadership"
 description: "从真诚领导力、工作繁荣与创造性过程投入理论，讨论罗伯特·艾格与迪士尼的创新突围。"
+descriptionEn: "An essay on sincere leadership, thriving at work, and creative process engagement, through the lens of Robert Iger and Disney."
 image: "/images/covers/2023-11-01-sincerity-robert-iger-leadership-creativity.jpg"
 category: "essay"
 ---

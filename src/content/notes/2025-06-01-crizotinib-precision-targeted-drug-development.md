@@ -1,10 +1,12 @@
 ---
 title: "克唑替尼：小分子靶向药物研发范式的革新"
+titleEn: "Crizotinib: A Paradigm Shift in Small-Molecule Targeted Drug Development"
 date: "2025-06-01"
 tags:
   - "research"
   - "pharma"
 description: "从 ALK 靶点发现到伴随诊断同步审批，梳理克唑替尼代表的精准靶向药研发范式。"
+descriptionEn: "From ALK target discovery to companion-diagnostic co-approval, a look at the precision targeted-drug paradigm Crizotinib represents."
 image: "/images/covers/2025-06-01-crizotinib-precision-targeted-drug-development.jpg"
 ---
 

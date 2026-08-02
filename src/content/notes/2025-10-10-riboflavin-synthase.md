@@ -1,5 +1,6 @@
 ---
 title: "Riboflavin Synthase, Structure and Mechanism"
+titleZh: "核黄素合酶：结构与机理"
 date: "2025-10-10"
 tags:
   - "biochemistry"
