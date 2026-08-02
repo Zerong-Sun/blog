@@ -18,24 +18,37 @@ cd "$(dirname "$0")/.."
 DEPLOY_HOST="${DEPLOY_HOST:-}"
 DEPLOY_DIR="${DEPLOY_DIR:-/var/www/blog}"
 SITE_URL="${SITE_URL:-http://localhost:4321}"
+# 腾讯云密钥登录:pem 文件路径(可选;不填则用 ~/.ssh 默认密钥)
+SSH_KEY="${SSH_KEY:-}"
 
 if [[ -z "$DEPLOY_HOST" ]]; then
   echo "✗ 缺少 DEPLOY_HOST,例如: DEPLOY_HOST=user@1.2.3.4 ./deploy/deploy.sh" >&2
   exit 1
 fi
 
+SSH_OPTS=(-o ConnectTimeout=10)
+RSYNC_SSH="ssh"
+if [[ -n "$SSH_KEY" ]]; then
+  SSH_OPTS+=(-i "$SSH_KEY" -o IdentitiesOnly=yes)
+  RSYNC_SSH="ssh -i $SSH_KEY -o IdentitiesOnly=yes -o ConnectTimeout=10"
+fi
+
 echo "→ 安装依赖"
-npm ci
+if [[ "${SKIP_INSTALL:-0}" == "1" ]]; then
+  echo "  (跳过,使用现有 node_modules)"
+else
+  npm ci
+fi
 
 echo "→ 构建站点 (SITE_URL=$SITE_URL)"
 SITE_URL="$SITE_URL" npm run build
 
 echo "→ 服务器上准备目录"
-ssh "$DEPLOY_HOST" "mkdir -p '$DEPLOY_DIR'"
+ssh "${SSH_OPTS[@]}" "$DEPLOY_HOST" "mkdir -p '$DEPLOY_DIR'"
 
 echo "→ rsync 同步 dist → $DEPLOY_HOST:$DEPLOY_DIR"
 rsync -az --delete \
-  -e ssh \
+  -e "$RSYNC_SSH" \
   ./dist/ \
   "$DEPLOY_HOST:$DEPLOY_DIR/"
 

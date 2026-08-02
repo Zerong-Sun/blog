@@ -43,11 +43,17 @@ sudo nginx -t && sudo systemctl reload nginx
 ### 2. 每次发布
 
 ```bash
-# 服务器 IP 访问
-DEPLOY_HOST=user@你的服务器IP DEPLOY_DIR=/var/www/blog SITE_URL=http://你的服务器IP ./deploy/deploy.sh
+# 服务器 IP 访问;腾讯云用 pem 密钥登录:
+DEPLOY_HOST=ubuntu@你的服务器IP \
+DEPLOY_DIR=/var/www/blog \
+SITE_URL=http://你的服务器IP \
+SSH_KEY=/path/to/your-key.pem \
+./deploy/deploy.sh
 ```
 
 脚本会依次执行:安装依赖 → 构建 → rsync 到服务器。
+
+> 如果用 `~/.ssh` 里的默认密钥(已在服务器 authorized_keys 中),可省略 `SSH_KEY`。
 
 ### 更新文章后的流程
 
