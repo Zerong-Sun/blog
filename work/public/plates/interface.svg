@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180">
+  <rect width="720" height="180" fill="#f4f1ea"/>
+  <g fill="none" stroke="#35546c" stroke-width="1.2" opacity="0.9">
+    <rect x="140" y="40" width="90" height="110" />
+    <rect x="260" y="70" width="70" height="80" />
+    <rect x="360" y="30" width="120" height="120" />
+    <rect x="520" y="60" width="60" height="90" />
+  </g>
+  <g stroke="#5e7f97" stroke-width="1.1" fill="none" opacity="0.7">
+    <path d="M185 40 L185 150 M232 40 L232 150" />
+    <path d="M140 95 L230 95 M140 70 L230 70 M140 120 L230 120" />
+    <path d="M295 70 L295 150 M310 70 L310 150" />
+    <path d="M260 110 L330 110" />
+    <path d="M420 30 L420 150 M470 30 L470 150" />
+    <path d="M360 90 L480 90 M360 60 L480 60 M360 120 L480 120" />
+    <path d="M550 60 L550 150 M570 60 L570 150" />
+    <path d="M520 105 L580 105" />
+  </g>
+  <g fill="none" stroke="#5e7f97" stroke-width="0.7" opacity="0.4">
+    <path d="M600 60 L 660 60 M600 68 L 660 68 M600 76 L 660 76 M600 84 L 660 84" />
+    <path d="M600 110 L 640 110 M600 118 L 640 118 M600 126 L 640 126" />
+  </g>
+  <text x="60" y="52" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="4" fill="#35546c" opacity="0.6">FIG. II — LAYERS</text>
+  <text x="60" y="30" font-family="Cormorant Garamond, serif" font-size="16" font-style="italic" fill="#5e7f97">Interface, evaluation, substrate</text>
+</svg>

@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+import SiteNav from '../components/navigation/SiteNav.astro';
+import Footer from '../components/layout/Footer.astro';
+import { initReveal } from '../lib/reveal';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noIndex?: boolean;
+  /** Show the reading progress hairline at top. */
+  progress?: boolean;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  noIndex = false,
+  progress = false,
+} = Astro.props;
+
+const fullTitle = title === site.title ? site.title : `${title} — ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noIndex && <meta name="robots" content="noindex" />}
+
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11171d" media="(prefers-color-scheme: dark)" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1ea'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%2335546c' stroke-width='1.5'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%235e7f97' stroke-width='1'/%3E%3C/svg%3E"
+    />
+
+    <!-- CJK: Noto Serif SC + Noto Sans SC (subset by Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      /* Theme init — runs before paint to avoid flash. */
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.add('js');
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="progress-bar" id="progress" data-progress-hidden={!progress}></div>
+    <SiteNav pathname={Astro.url.pathname} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import { initReveal } from '../lib/reveal';
+      initReveal();
+
+      /* Reading progress */
+      const bar = document.getElementById('progress');
+      if (bar && bar.dataset.progressHidden === 'false') {
+        const update = () => {
+          const doc = document.documentElement;
+          const total = doc.scrollHeight - window.innerHeight;
+          const ratio = total > 0 ? Math.min(1, window.scrollY / total) : 0;
+          bar.style.transform = `scaleX(${ratio})`;
+        };
+        addEventListener('scroll', update, { passive: true });
+        addEventListener('resize', update);
+        update();
+      }
+
+      /* Theme toggle wiring */
+      const toggle = document.getElementById('theme-toggle');
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          const html = document.documentElement;
+          const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+          html.classList.add('theme-switching');
+          html.dataset.theme = next;
+          localStorage.setItem('theme', next);
+          window.setTimeout(() => html.classList.remove('theme-switching'), 520);
+        });
+      }
+    </script>
+  </body>
+</html>

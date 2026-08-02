@@ -1,0 +1,71 @@
+---
+import { now } from '../../data/site';
+---
+
+<section class="now-module">
+  <header class="now-module__head">
+    <h2 class="font-display">Now</h2>
+    <span class="label-soft">Research log, current</span>
+  </header>
+
+  <ol class="now-module__list">
+    {
+      now.map((entry) => (
+        <li class="now-module__entry">
+          <time class="now-module__date">{entry.date}</time>
+          <p class="now-module__text">{entry.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .now-module {
+    border-top: 1px solid var(--line);
+    padding-top: 1.6em;
+  }
+
+  .now-module__head {
+    display: flex;
+    align-items: baseline;
+    gap: 1em;
+    margin-bottom: 1.6em;
+  }
+
+  .now-module__head h2 {
+    font-size: var(--fs-h2);
+  }
+
+  .now-module__list {
+    list-style: none;
+  }
+
+  .now-module__entry {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1.2em;
+    padding-block: 0.85em;
+    border-bottom: 1px dashed var(--line-soft);
+  }
+
+  .now-module__date {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--track-wide);
+    color: var(--durer);
+  }
+
+  .now-module__text {
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 560px) {
+    .now-module__entry {
+      grid-template-columns: 1fr;
+      gap: 0.3em;
+    }
+  }
+</style>

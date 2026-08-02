@@ -7,3 +7,9 @@ dist/
 .env.*
 public/contact/
 public/notes/*/
+
+# work 子站点构建产物
+work/node_modules/
+work/dist/
+work/.astro/
+work/.screenshots/

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { base } from '../data/site';
+---
+
+<BaseLayout title="Not Found" noIndex>
+  <section class="notfound section container container-main">
+    <p class="label">404</p>
+    <h1 class="font-display notfound__title entry">Page Not Filed</h1>
+    <p class="notfound__text entry delay-1">
+      This page has not been entered into the archive. It may have been moved,
+      revised, or never written.
+    </p>
+    <div class="notfound__actions entry delay-2">
+      <a href={`${base}`} class="btn btn-primary">Return home</a>
+      <a href={`${base}about/`} class="btn">About</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    text-align: center;
+    padding-top: clamp(80px, 12vw, 160px);
+    padding-bottom: clamp(80px, 12vw, 160px);
+  }
+
+  .notfound__title {
+    font-size: var(--fs-page);
+    margin-block: 0.5em 0.7em;
+  }
+
+  .notfound__text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(17px, 1.9vw, 22px);
+    color: var(--ink-soft);
+    max-width: 30em;
+    margin-inline: auto;
+    margin-bottom: 2.2em;
+  }
+
+  .notfound__actions {
+    display: flex;
+    gap: 1em;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>

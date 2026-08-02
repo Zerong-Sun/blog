@@ -1,0 +1,44 @@
+---
+interface Props {
+  title?: string;
+  kind?: string;
+}
+const { title = 'Callout', kind } = Astro.props;
+---
+
+<div class="callout reveal">
+  {(kind || title) && (
+    <div class="callout__head">
+      {kind && <span class="label-soft">{kind}</span>}
+      {title && <span class="label-soft callout__title">{title}</span>}
+    </div>
+  )}
+  <div class="callout__body">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .callout {
+    border: 1px solid var(--line);
+    background: var(--surface-blue);
+    padding: 1.4em 1.6em;
+    margin-block: 2em;
+  }
+
+  .callout__head {
+    display: flex;
+    gap: 0.75em;
+    margin-bottom: 0.8em;
+  }
+
+  .callout__title {
+    color: var(--prussian);
+  }
+
+  .callout__body {
+    font-size: var(--fs-small);
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+</style>

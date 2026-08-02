@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, company, base, researchTags, ventureTags } from '../data/site';
+import HeroPlate from '../components/home/HeroPlate.astro';
+import NowModule from '../components/home/NowModule.astro';
+import SectionRule from '../components/design/SectionRule.astro';
+import { getCollection } from 'astro:content';
+
+const venture = (await getCollection('ventures')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+)[0];
+---
+
+<BaseLayout>
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="label hero__name">{site.nameZh} · {site.name}</p>
+        <h1 class="hero__title font-display entry delay-1">
+          Co-founder of Bigo — making proteins programmable, from sequence to validated function.
+        </h1>
+        <p class="hero__method entry delay-2">{site.method}</p>
+        <p class="hero__role label-soft entry delay-3">{site.role}</p>
+        <div class="hero__actions entry delay-4">
+          <a href="https://bigo.bio" class="btn btn-primary" target="_blank" rel="noreferrer">
+            Bigo · bigo.bio
+          </a>
+          <a href={`${base}ventures/`} class="btn">View the venture</a>
+        </div>
+      </div>
+
+      <div class="hero__plate">
+        <HeroPlate caption="Design, Validate, Learn" figure="Plate I" />
+      </div>
+    </div>
+  </section>
+
+  <SectionRule />
+
+  <!-- ============ Company + Research dual entry ============ -->
+  <section class="section container container-main">
+    <div class="tracks">
+      <div class="track track--venture">
+        <header class="track__head reveal">
+          <p class="label-soft">01</p>
+          <h2 class="font-display">{company.name} · {company.nameZh}</h2>
+          <p class="track__desc">{company.positioning}</p>
+        </header>
+        <ul class="track__tags">
+          {ventureTags.map((t) => <li class="tag-chip tag-chip--warm">{t}</li>)}
+        </ul>
+        <a href="https://bigo.bio" class="track__link link-etch" target="_blank" rel="noreferrer">
+          Visit bigo.bio <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="track track--research">
+        <header class="track__head reveal">
+          <p class="label-soft">02</p>
+          <h2 class="font-display">Research</h2>
+          <p class="track__desc">
+            Computational protein design, neuro-inspired materials, and synthetic
+            biology — across SUSTech and Johns Hopkins.
+          </p>
+        </header>
+        <ul class="track__tags">
+          {researchTags.map((t) => <li class="tag-chip">{t}</li>)}
+        </ul>
+        <a href={`${base}about/`} class="track__link link-etch">
+          About the research <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <SectionRule label="The Venture" />
+
+  <!-- ============ Venture spotlight ============ -->
+  {venture && (
+    <section class="section container container-main">
+      <div class="venture-spot">
+        <a href={`${base}ventures/${venture.slug}/`} class="venture-spot__main card-hover">
+          <div class="venture-spot__head">
+            <span class="label-soft">Venture · {venture.data.status}</span>
+            <h2 class="font-display venture-spot__name">{venture.data.name}</h2>
+            <p class="venture-spot__tagline">{venture.data.tagline}</p>
+          </div>
+          <p class="venture-spot__thesis">{venture.data.thesis}</p>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <SectionRule label="Now" />
+
+  <!-- ============ Now ============ -->
+  <section class="section container container-main">
+    <NowModule />
+  </section>
+</BaseLayout>
+
+<style>
+  /* ============ Hero ============ */
+  .hero {
+    padding-block: clamp(48px, 7vw, 96px) clamp(32px, 5vw, 64px);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .hero__name {
+    display: block;
+    margin-bottom: 1.2em;
+  }
+
+  .hero__title {
+    font-size: var(--fs-hero);
+    margin-bottom: 0.55em;
+  }
+
+  .hero__method {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(19px, 2vw, 24px);
+    color: var(--oxide);
+    margin-bottom: 1.4em;
+  }
+
+  .hero__role {
+    display: block;
+    margin-bottom: 2.2em;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: 1em;
+    flex-wrap: wrap;
+  }
+
+  .hero__plate {
+    position: relative;
+  }
+
+  @media (max-width: 880px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__plate {
+      max-width: 460px;
+    }
+  }
+
+  /* ============ Dual tracks ============ */
+  .tracks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 3.5vw, 56px);
+  }
+
+  .track {
+    border-top: 1px solid var(--line-strong);
+    padding-top: 1.6em;
+  }
+
+  .track--research {
+    border-top-color: var(--prussian);
+  }
+
+  .track--venture {
+    border-top-color: var(--oxide);
+  }
+
+  .track__head .label-soft {
+    display: block;
+    margin-bottom: 0.8em;
+  }
+
+  .track__head h2 {
+    font-size: var(--fs-h2);
+    margin-bottom: 0.7em;
+  }
+
+  .track__desc {
+    font-size: var(--fs-body);
+    line-height: 1.8;
+    color: var(--ink-soft);
+    max-width: 34em;
+    margin-bottom: 1.4em;
+  }
+
+  .track__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55em;
+    list-style: none;
+    margin-bottom: 1.6em;
+  }
+
+  .tag-chip--warm {
+    color: var(--oxide);
+    border-color: color-mix(in srgb, var(--oxide) 40%, transparent);
+  }
+
+  .track__link {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--track-wide);
+    text-transform: uppercase;
+    color: var(--prussian);
+  }
+
+  @media (max-width: 720px) {
+    .tracks {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ============ Venture spotlight ============ */
+  .venture-spot {
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--oxide);
+    background: var(--surface-raised);
+  }
+
+  .venture-spot__main {
+    display: block;
+    padding: clamp(24px, 3vw, 40px);
+  }
+
+  .venture-spot__head .label-soft {
+    display: block;
+    margin-bottom: 1em;
+  }
+
+  .venture-spot__name {
+    font-size: var(--fs-h2);
+    margin-bottom: 0.4em;
+  }
+
+  .venture-spot__tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(18px, 2vw, 23px);
+    color: var(--oxide);
+    max-width: 40em;
+    margin-bottom: 1.2em;
+  }
+
+  .venture-spot__thesis {
+    font-size: var(--fs-body);
+    line-height: 1.8;
+    color: var(--ink-soft);
+    max-width: 46em;
+  }
+</style>

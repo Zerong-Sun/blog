@@ -1,0 +1,172 @@
+/* ============================================================
+   Animation — quiet, "stillness in motion."
+   Entry fade-up, scroll reveals, reading progress, theme crossfade.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Entry animation ------------------------------------------------- */
+@keyframes entry-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes plate-develop {
+  0% {
+    opacity: 0;
+    filter: brightness(0.4) saturate(0.2);
+    transform: scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) saturate(1);
+    transform: scale(1);
+  }
+}
+
+.entry {
+  opacity: 0;
+  animation: entry-rise var(--dur-slow) var(--ease-quiet) forwards;
+}
+
+.entry-plate {
+  opacity: 0;
+  animation: plate-develop 1.1s var(--ease-quiet) forwards;
+}
+
+/* staggered delays */
+.delay-1 { animation-delay: 80ms; }
+.delay-2 { animation-delay: 180ms; }
+.delay-3 { animation-delay: 300ms; }
+.delay-4 { animation-delay: 440ms; }
+
+/* --- Scroll reveal --------------------------------------------------- */
+/* Default: visible. Only animate when JS is confirmed (html.js). */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 700ms var(--ease-quiet),
+    transform 700ms var(--ease-quiet);
+  will-change: opacity, transform;
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Reading progress ------------------------------------------------ */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--durer), var(--prussian));
+  z-index: 80;
+  pointer-events: none;
+}
+
+/* --- Theme crossfade ------------------------------------------------- */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 500ms var(--ease-quiet),
+    color 500ms var(--ease-quiet),
+    border-color 500ms var(--ease-quiet) !important;
+}
+
+/* --- Hover: cards ---------------------------------------------------- */
+.card-hover {
+  transition:
+    transform var(--dur-base) var(--ease-quiet),
+    border-color var(--dur-base) var(--ease-quiet),
+    background-color var(--dur-base) var(--ease-quiet),
+    box-shadow var(--dur-base) var(--ease-quiet);
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--durer);
+  box-shadow: var(--shadow-plate);
+}
+
+/* --- Hover: nav links ------------------------------------------------ */
+.nav-link {
+  position: relative;
+  transition: color var(--dur-fast) var(--ease-quiet);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background: var(--prussian);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-quiet);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.nav-link[aria-current='page'] {
+  color: var(--prussian);
+}
+
+/* --- TOC active state ------------------------------------------------ */
+.toc-link {
+  transition: color var(--dur-fast) var(--ease-quiet);
+}
+
+.toc-link.active {
+  color: var(--prussian);
+  font-weight: 500;
+}
+
+/* --- Figure develop on scroll ---------------------------------------- */
+figure.reveal img {
+  transition:
+    filter 1.2s var(--ease-quiet),
+    transform 1.2s var(--ease-quiet);
+}
+
+figure.reveal.is-visible img {
+  filter: none;
+  transform: scale(1);
+}
+
+html.js figure.reveal:not(.is-visible) img {
+  filter: brightness(0.72) saturate(0.25);
+  transform: scale(0.99);
+}

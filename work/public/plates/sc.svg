@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180">
+  <rect width="720" height="180" fill="#f4f1ea"/>
+  <g fill="none" stroke="#35546c" stroke-width="1.2" opacity="0.9">
+    <circle cx="200" cy="100" r="48" />
+    <circle cx="360" cy="90" r="60" />
+    <circle cx="520" cy="105" r="40" />
+  </g>
+  <g stroke="#5e7f97" stroke-width="1" fill="none" opacity="0.6">
+    <path d="M152 100 L 248 100 M200 52 L 200 148" />
+    <path d="M300 90 L 420 90 M360 30 L 360 150" />
+    <path d="M480 105 L 560 105 M520 65 L 520 145" />
+  </g>
+  <g fill="#5e7f97" opacity="0.7">
+    <circle cx="200" cy="100" r="3" />
+    <circle cx="360" cy="90" r="3.4" />
+    <circle cx="520" cy="105" r="2.6" />
+  </g>
+  <text x="60" y="52" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="4" fill="#35546c" opacity="0.6">FIG. III — RESOLUTION</text>
+  <text x="60" y="30" font-family="Cormorant Garamond, serif" font-size="16" font-style="italic" fill="#5e7f97">What the data resolves</text>
+</svg>

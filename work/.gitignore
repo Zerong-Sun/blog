@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.local
+npm-debug.log*
+.screenshots/
+
+# 已归档博客笔记的图片资产(不发布,不进入仓库)
+public/assets/
+public/images/

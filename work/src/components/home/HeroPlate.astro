@@ -1,0 +1,217 @@
+---
+interface Props {
+  caption?: string;
+  figure?: string;
+}
+const { caption = 'Study, Work, and Construction', figure = 'Plate I' } = Astro.props;
+---
+
+<figure class="hero-plate entry-plate">
+  <div class="hero-plate__frame plate plate-ink">
+    <svg
+      class="hero-plate__art"
+      viewBox="0 0 720 900"
+      role="img"
+      aria-label="Blue engraving of an open hand cradling a sprig, with manuscript grids"
+    >
+      <defs>
+        <pattern
+          id="hatch-v"
+          width="6"
+          height="6"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="0.55" />
+        </pattern>
+        <pattern
+          id="hatch-h"
+          width="7"
+          height="7"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(-45)"
+        >
+          <line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-width="0.45" />
+        </pattern>
+        <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+          <rect width="28" height="28" fill="none" stroke="currentColor" stroke-width="0.35" />
+        </pattern>
+        <linearGradient id="handTone" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0.9" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0.35" />
+        </linearGradient>
+      </defs>
+
+      <g class="hp-ink" fill="none" stroke="currentColor">
+        {/* manuscript grid, faint */}
+        <rect x="28" y="28" width="664" height="844" stroke-opacity="0.14" />
+        <g stroke-opacity="0.07">
+          <line x1="28" y1="172" x2="692" y2="172" />
+          <line x1="28" y1="316" x2="692" y2="316" />
+          <line x1="28" y1="460" x2="692" y2="460" />
+          <line x1="28" y1="604" x2="692" y2="604" />
+          <line x1="28" y1="748" x2="692" y2="748" />
+        </g>
+
+        {/* the hand — abstracted open palm, engraving line work */}
+        <g stroke-linecap="round" stroke-linejoin="round">
+          {/* wrist */}
+          <path
+            d="M300 870 C 280 760 290 690 330 630"
+            stroke-width="2.4"
+          />
+          <path
+            d="M420 870 C 440 760 430 690 392 630"
+            stroke-width="2.4"
+          />
+          {/* palm */}
+          <path
+            d="M330 630 C 300 580 300 520 320 470 C 335 440 360 430 390 430 C 422 430 448 442 460 470 C 478 512 474 570 420 600"
+            stroke-width="2.4"
+          />
+          <path
+            d="M392 630 C 420 590 424 540 420 520"
+            stroke-width="1.6"
+          />
+          {/* thumb */}
+          <path
+            d="M320 470 C 285 430 268 380 278 340 C 286 310 306 292 328 298"
+            stroke-width="2.2"
+          />
+          <path
+            d="M300 430 C 290 400 286 370 292 344"
+            stroke-width="1.4"
+          />
+          {/* index finger */}
+          <path
+            d="M348 470 C 344 410 348 340 356 292 C 360 268 372 252 384 258 C 396 264 396 290 392 318"
+            stroke-width="2.2"
+          />
+          {/* middle finger */}
+          <path
+            d="M380 468 C 384 400 384 330 386 268 C 388 246 396 232 406 238 C 416 244 416 268 414 300"
+            stroke-width="2.2"
+          />
+          {/* ring finger */}
+          <path
+            d="M414 468 C 424 412 430 352 436 308 C 440 288 448 280 456 286 C 464 292 464 314 462 340"
+            stroke-width="2.2"
+          />
+          {/* little finger */}
+          <path
+            d="M444 472 C 460 428 474 388 484 356 C 492 336 502 334 508 342 C 514 350 510 372 502 398"
+            stroke-width="2.2"
+          />
+        </g>
+
+        {/* hatching fill inside the palm — the engraving soul */}
+        <path
+          d="M336 620 C 312 576 308 522 326 478 C 344 520 352 560 352 600 Z"
+          fill="url(#hatch-v)"
+          stroke="none"
+          stroke-opacity="0.5"
+        />
+        <path
+          d="M388 620 C 402 584 406 546 402 512 C 418 548 420 588 410 620 Z"
+          fill="url(#hatch-h)"
+          stroke="none"
+          stroke-opacity="0.45"
+        />
+        {/* hatched shadow under the fingers */}
+        <g fill="url(#hatch-v)" stroke="none" opacity="0.5">
+          <path d="M338 470 L358 470 L356 300 L344 300 Z" />
+          <path d="M368 468 L394 468 L392 240 L372 240 Z" />
+          <path d="M402 468 L424 468 L434 292 L410 292 Z" />
+          <path d="M432 470 L452 470 L466 342 L440 342 Z" />
+        </g>
+
+        {/* sprig — growth from the palm */}
+        <g stroke-linecap="round">
+          <path
+            d="M396 432 C 392 398 398 366 410 336 C 420 312 434 292 452 276"
+            stroke-width="1.8"
+          />
+          <path
+            d="M410 336 C 386 330 370 316 360 296"
+            stroke-width="1.5"
+          />
+          <path
+            d="M430 306 C 448 300 466 300 482 306"
+            stroke-width="1.5"
+          />
+          {/* leaves — hatched ellipses */}
+          <g fill="none" stroke-width="1.4">
+            <path d="M452 276 C 448 258 452 244 464 236 C 470 246 472 262 468 274 Z" />
+            <path d="M360 296 C 344 290 332 282 328 270 C 342 268 354 272 366 282 Z" />
+            <path d="M482 306 C 494 300 506 300 514 308 C 504 314 492 314 480 312 Z" />
+          </g>
+        </g>
+
+        {/* small star / seed marks */}
+        <g stroke-width="1">
+          <path d="M200 780 l4 4 m0 -8 l4 4 m-8 0 l4 4 m0 -8 l4 4" />
+          <circle cx="560" cy="150" r="3" />
+          <circle cx="140" cy="640" r="2.4" />
+        </g>
+
+        {/* baseline signature */}
+        <text x="28" y="888" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="4" fill="currentColor" stroke="none" opacity="0.7">
+          PLATE — THE WORKING HAND
+        </text>
+        <text x="500" y="888" font-family="Cormorant Garamond, serif" font-size="17" font-style="italic" fill="currentColor" stroke="none" opacity="0.7">
+          Manu et mente
+        </text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="hero-plate__caption">
+    <span class="hero-plate__figure">{figure}</span>
+    <span class="hero-plate__desc">{caption}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .hero-plate {
+    position: relative;
+  }
+
+  .hero-plate__frame {
+    position: relative;
+    padding: clamp(12px, 1.5vw, 20px);
+  }
+
+  .hero-plate__art {
+    width: 100%;
+    height: auto;
+    color: var(--prussian);
+    background: var(--paper);
+  }
+
+  [data-theme='dark'] .hero-plate__art {
+    color: var(--durer);
+  }
+
+  .hero-plate__caption {
+    margin-top: 0.9em;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1em;
+    flex-wrap: wrap;
+  }
+
+  .hero-plate__figure {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: var(--track-wider);
+    text-transform: uppercase;
+    color: var(--durer);
+  }
+
+  .hero-plate__desc {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+  }
+</style>

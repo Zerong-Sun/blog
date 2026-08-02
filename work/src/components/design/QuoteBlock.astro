@@ -1,0 +1,69 @@
+---
+interface Props {
+  source?: string;
+  note?: string;
+}
+const { source, note } = Astro.props;
+---
+
+<figure class="quote-block reveal">
+  <span class="label-soft quote-block__tag">Quotation</span>
+  <blockquote>
+    <slot />
+  </blockquote>
+  {(source || note) && (
+    <figcaption>
+      {note && <span class="quote-block__note">{note}</span>}
+      {source && <cite>{source}</cite>}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .quote-block {
+    margin-block: 2.4em;
+    border-left: 2px solid var(--durer);
+    background: var(--surface-blue);
+    padding: 1.6em 1.8em;
+    position: relative;
+  }
+
+  .quote-block__tag {
+    position: absolute;
+    top: -0.6em;
+    left: 1.8em;
+    background: var(--surface);
+    padding-inline: 0.5em;
+  }
+
+  .quote-block blockquote {
+    font-family: var(--font-display);
+    font-size: 1.3em;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .quote-block figcaption {
+    margin-top: 1em;
+    font-size: var(--fs-small);
+    color: var(--ink-soft);
+  }
+
+  .quote-block__note {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: var(--track-wide);
+    text-transform: uppercase;
+    color: var(--durer);
+    display: block;
+    margin-bottom: 0.3em;
+  }
+
+  .quote-block cite {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    color: var(--durer);
+  }
+</style>

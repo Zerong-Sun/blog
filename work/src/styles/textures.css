@@ -1,0 +1,62 @@
+/* ============================================================
+   Textures — paper grain + faint scan noise.
+   Intensity kept very low: "felt, not seen."
+   ============================================================ */
+
+:root {
+  /* feTurbulence-based grain, encoded once */
+  --grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  --grain-opacity: 0.05;
+  --grain-opacity-card: 0.02;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: var(--grain-svg);
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+}
+
+[data-theme='dark'] body::after {
+  mix-blend-mode: screen;
+  opacity: calc(var(--grain-opacity) * 0.7);
+}
+
+/* Plate surface — slightly raised paper with hairline edge */
+.plate {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0)),
+    var(--surface-raised);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-plate);
+}
+
+[data-theme='dark'] .plate {
+  background: var(--surface-raised);
+}
+
+/* Ink-edge vignette for hero plates — a soft bleed, like pressed print */
+.plate-ink::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 100% at 50% 0%,
+    transparent 60%,
+    rgba(30, 39, 50, 0.05)
+  );
+  mix-blend-mode: multiply;
+}
+
+[data-theme='dark'] .plate-ink::before {
+  background: radial-gradient(
+    120% 100% at 50% 0%,
+    transparent 60%,
+    rgba(0, 0, 0, 0.25)
+  );
+}

@@ -1,0 +1,98 @@
+/* ============================================================
+   Blue Engraving Archive — design tokens
+   Light: paper reading surface with deep blue structure.
+   Dark:  "night archive."
+   Ratio target (light): 55% paper / 20% blue-grey / 15% deep blue /
+                         7% ink text / 3% warm accent.
+   ============================================================ */
+
+:root {
+  /* Paper */
+  --paper: #f4f1ea;
+  --paper-warm: #ece6da;
+  --paper-raised: #faf8f2;
+
+  /* Ink */
+  --ink: #1e2732;
+  --ink-soft: #4a5561;
+  --ink-faint: #7d8b98;
+
+  /* Blues */
+  --durer: #5e7f97;
+  --prussian: #35546c;
+  --deep-slate: #263b4c;
+  --pale-dust: #a9bbc7;
+
+  /* Accent */
+  --oxide: #8a6a4a;
+  --gold: #b6a07a;
+  --error: #934848;
+  --success: #5d7467;
+
+  /* Lines */
+  --line: rgba(53, 84, 108, 0.22);
+  --line-strong: rgba(53, 84, 108, 0.45);
+  --line-soft: rgba(53, 84, 108, 0.12);
+
+  /* Surfaces */
+  --surface: #f4f1ea;
+  --surface-raised: #faf8f2;
+  --surface-sunken: #ece6da;
+  --surface-blue: #e8edf1;
+  --surface-blue-strong: #dbe4ea;
+
+  /* Text on blue blocks */
+  --on-blue: #f4f1ea;
+
+  /* Shadows — very light, print-like */
+  --shadow-plate: 0 1px 2px rgba(30, 39, 50, 0.06), 0 8px 24px rgba(30, 39, 50, 0.05);
+
+  /* Layout */
+  --max-w-wide: 1280px;
+  --max-w-main: 1140px;
+  --max-w-read: 720px;
+  --space-section: clamp(64px, 9vw, 112px);
+  --radius-plate: 2px;
+  --radius-card: 2px;
+
+  /* Motion */
+  --ease-quiet: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-base: 400ms;
+  --dur-slow: 700ms;
+}
+
+[data-theme='dark'] {
+  /* Paper -> night archive */
+  --paper: #11171d;
+  --paper-warm: #131b23;
+  --paper-raised: #18212a;
+
+  --ink: #e7e2d8;
+  --ink-soft: #aab6c0;
+  --ink-faint: #77838f;
+
+  --durer: #6d8fa8;
+  --prussian: #87a3b8;
+  --deep-slate: #9db4c5;
+  --pale-dust: #8d9ba7;
+
+  --oxide: #b08f6d;
+  --gold: #c7b28a;
+  --error: #c27a7a;
+  --success: #87a090;
+
+  --line: rgba(169, 187, 199, 0.2);
+  --line-strong: rgba(169, 187, 199, 0.42);
+  --line-soft: rgba(169, 187, 199, 0.12);
+
+  --surface: #11171d;
+  --surface-raised: #18212a;
+  --surface-sunken: #0d131a;
+  --surface-blue: #16212c;
+  --surface-blue-strong: #1c2a38;
+
+  --on-blue: #e7e2d8;
+
+  --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 30px rgba(0, 0, 0, 0.3);
+}

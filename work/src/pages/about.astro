@@ -1,0 +1,457 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  site,
+  company,
+  base,
+  questions,
+  workingModes,
+  toolsAndMethods,
+  timeline,
+  socials,
+} from '../data/site';
+import TimelineItem from '../components/design/TimelineItem.astro';
+import SectionRule from '../components/design/SectionRule.astro';
+---
+
+<BaseLayout
+  title="About"
+  description="Researcher and builder. Studies complex biological systems; builds tools that make research visible."
+>
+  <section class="about-head section container container-main">
+    <div class="about-head__grid">
+      <div class="about-head__portrait">
+        <figure class="plate plate-ink portrait-plate entry-plate">
+          <svg viewBox="0 0 500 620" role="img" aria-label="Portrait plate — photograph to be added" class="portrait-svg">
+            <rect width="500" height="620" fill="var(--paper)"/>
+            <g fill="none" stroke="#35546c" stroke-width="1.1" opacity="0.75">
+              <circle cx="250" cy="230" r="86" />
+              <path d="M96 560 C 110 470 160 410 250 400 C 340 410 390 470 404 560" />
+              <path d="M120 560 C 150 500 195 460 250 452" />
+              <path d="M380 560 C 350 500 305 460 250 452" />
+            </g>
+            <g stroke="#5e7f97" stroke-width="0.8" opacity="0.45">
+              <path d="M164 230 L 336 230 M250 144 L 250 316 M210 170 L 290 290 M290 170 L 210 290" />
+            </g>
+            <text x="110" y="60" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="4" fill="#35546c" opacity="0.6">PLATE II</text>
+            <text x="110" y="600" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2" fill="#5e7f97" opacity="0.7">PORTRAIT · TO BE ADDED</text>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="about-head__text">
+        <p class="label">About</p>
+        <h1 class="font-display about-head__title entry">{site.nameZh} · {site.name}</h1>
+        <p class="about-head__role label-soft entry delay-1">{site.role}</p>
+        <div class="about-head__bio entry delay-2">
+          <p>
+            I'm a biomedical engineering researcher and the co-founder & CEO of
+            Bigo（比构生物）. At Bigo we build the design infrastructure for
+            programmable biological materials — connecting sequence, structure,
+            assembly, function, and experimental validation.
+          </p>
+          <p>
+            My research spans computational protein design (RFdiffusion,
+            ProteinMPNN, AlphaFold, Rosetta), programmable biomaterials, and
+            neuro-inspired materials, with lab work at SUSTech and Johns
+            Hopkins.
+          </p>
+        </div>
+        <div class="about-head__contact entry delay-3">
+          <a href={`${base}cv/ZerongSun_Resume2026.pdf`} class="btn btn-primary" download>Download CV</a>
+          <a href="https://bigo.bio" class="btn" target="_blank" rel="noreferrer">{company.name} · bigo.bio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SectionRule label="Education & Experience" />
+
+  <!-- ============ Education / Experience / Highlights ============ -->
+  <section class="section container container-main">
+    <div class="cv-grid">
+      <div>
+        <h2 class="font-display about-h2">Education</h2>
+        <ul class="cv-list">
+          <li class="cv-item">
+            <span class="cv-item__period">2022 — 2026 (expected)</span>
+            <h3 class="cv-item__title">Southern University of Science and Technology</h3>
+            <p class="cv-item__text">
+              B.S. Biomedical Engineering · Major GPA 3.92/4.0 · Rank 5/68
+            </p>
+          </li>
+          <li class="cv-item">
+            <span class="cv-item__period">Jan — May 2024</span>
+            <h3 class="cv-item__title">UC Berkeley, BISP</h3>
+            <p class="cv-item__text">Exchange semester · GPA 4.0/4.0</p>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display about-h2">Experience</h2>
+        <ul class="cv-list">
+          <li class="cv-item">
+            <span class="cv-item__period">Jun — Sep 2025</span>
+            <h3 class="cv-item__title">Lin Lab, Johns Hopkins University</h3>
+            <p class="cv-item__text">
+              Protein crystal systems; RFdiffusion, ProteinMPNN, AlphaFold, Rosetta.
+            </p>
+          </li>
+          <li class="cv-item">
+            <span class="cv-item__period">Aug 2024 — Present</span>
+            <h3 class="cv-item__title">Programmable Biomaterials Design Lab, SUSTech</h3>
+            <p class="cv-item__text">Computational protein and RNA scaffold design.</p>
+          </li>
+          <li class="cv-item">
+            <span class="cv-item__period">Jul 2023 — Jul 2024</span>
+            <h3 class="cv-item__title">Neuro-inspired Materials & Devices Lab, SUSTech</h3>
+            <p class="cv-item__text">Ionic neuron devices; memristor-based reservoir computing.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cv-highlights">
+      <h2 class="font-display about-h2">Highlights</h2>
+      <ul class="cv-highlights__list">
+        <li>Gold medals — British Biology Olympiad; BioOlympiad Initiative USA-China</li>
+        <li>First Prize — China National Biology Olympiad (2021)</li>
+        <li>Poster — Ionic Memristor-based Reservoir Computing, 2024 China BME Conference</li>
+      </ul>
+    </div>
+  </section>
+
+  <SectionRule label="Questions I Care About" />
+
+  <section class="section container container-main">
+    <ol class="questions-list">
+      {questions.map((q, i) => (
+        <li class="questions-list__item reveal">
+          <span class="questions-list__index">0{i + 1}</span>
+          <p class="questions-list__text">{q}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <SectionRule />
+
+  <!-- ============ How I work ============ -->
+  <section class="section container container-main">
+    <div class="modes-grid">
+      <div>
+        <p class="label-soft">How I work</p>
+        <h2 class="font-display about-h2">Working modes</h2>
+        <ul class="modes-list">
+          {workingModes.map((m) => (
+            <li class="modes-list__item"><span aria-hidden="true">·</span>{m}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="label-soft">Tools & methods</p>
+        <h2 class="font-display about-h2">The bench</h2>
+        <ul class="modes-list">
+          {toolsAndMethods.map((m) => (
+            <li class="modes-list__item modes-list__item--blue"><span aria-hidden="true">·</span>{m}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <SectionRule />
+
+  <!-- ============ Timeline ============ -->
+  <section class="section container container-main">
+    <p class="label-soft">Timeline</p>
+    <h2 class="font-display about-h2">A short arc</h2>
+    <ul class="timeline">
+      {timeline.map((t) => (
+        <TimelineItem period={t.period} kind={t.kind}>{t.text}</TimelineItem>
+      ))}
+    </ul>
+  </section>
+
+  <SectionRule />
+
+  <!-- ============ Selected works ============ -->
+  <section class="section container container-main">
+    <p class="label-soft">Company</p>
+    <h2 class="font-display about-h2">Bigo · bigo.bio</h2>
+    <div class="about-company">
+      <p>{company.positioning}</p>
+      <ul class="about-company__links">
+        <li><a href="https://bigo.bio" class="link-etch" target="_blank" rel="noreferrer">bigo.bio ↗</a></li>
+        <li><a href={`mailto:${company.email}`} class="link-etch">{company.email}</a></li>
+        <li><a href={`${base}ventures/`} class="link-etch">Venture page →</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <SectionRule />
+
+  <!-- ============ Contact ============ -->
+  <section class="section container container-main about-contact">
+    <p class="label-soft">Correspondence</p>
+    <h2 class="font-display about-h2">Write to me</h2>
+    <p class="about-contact__text">
+      For research collaboration, venture questions, or a note about anything
+      read here — I read everything and answer what I can.
+    </p>
+    <div class="about-contact__actions">
+      <a href={`mailto:${site.email}`} class="btn btn-primary">{site.email}</a>
+      <a href={`${base}cv/ZerongSun_Resume2026.pdf`} class="btn" download>Download CV</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-head {
+    padding-top: clamp(40px, 5vw, 72px);
+  }
+
+  .about-head__grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .portrait-plate {
+    position: relative;
+    padding: 14px;
+  }
+
+  .portrait-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .about-head__title {
+    font-size: clamp(36px, 4.6vw, 54px);
+    margin-bottom: 0.3em;
+  }
+
+  .about-head__role {
+    display: block;
+    margin-bottom: 1.6em;
+  }
+
+  .about-head__bio p {
+    font-size: var(--fs-body);
+    line-height: 1.9;
+    color: var(--ink-soft);
+    margin-bottom: 1em;
+    max-width: 34em;
+  }
+
+  .about-head__contact {
+    display: flex;
+    align-items: center;
+    gap: 1.4em;
+    flex-wrap: wrap;
+    margin-top: 1.8em;
+  }
+
+  .about-head__social {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--track-wide);
+    text-transform: uppercase;
+    color: var(--durer);
+  }
+
+  .about-h2 {
+    font-size: var(--fs-h2);
+    margin-block: 0.6em 1.4em;
+  }
+
+  /* ============ CV (Education / Experience / Highlights) ============ */
+  .cv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 4vw, 64px);
+  }
+
+  .cv-list {
+    list-style: none;
+  }
+
+  .cv-item {
+    padding-block: 1.1em;
+    border-bottom: 1px dashed var(--line-soft);
+  }
+
+  .cv-item__period {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: var(--track-wide);
+    text-transform: uppercase;
+    color: var(--durer);
+    margin-bottom: 0.4em;
+  }
+
+  .cv-item__title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--ink);
+    margin-bottom: 0.3em;
+  }
+
+  .cv-item__text {
+    font-size: var(--fs-small);
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .cv-highlights {
+    margin-top: clamp(40px, 5vw, 64px);
+    border-top: 1px solid var(--line);
+    padding-top: 1.6em;
+  }
+
+  .cv-highlights__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8em 2em;
+  }
+
+  .cv-highlights__list li {
+    position: relative;
+    padding-left: 1.4em;
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .cv-highlights__list li::before {
+    content: '·';
+    position: absolute;
+    left: 0.2em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  @media (max-width: 720px) {
+    .cv-grid,
+    .cv-highlights__list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .questions-list {
+    list-style: none;
+  }
+
+  .questions-list__item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 1.4em;
+    padding-block: 1.2em;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .questions-list__index {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    color: var(--durer);
+  }
+
+  .questions-list__text {
+    font-family: var(--font-display);
+    font-size: clamp(19px, 2vw, 24px);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .modes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 4vw, 64px);
+  }
+
+  .modes-list {
+    list-style: none;
+  }
+
+  .modes-list__item {
+    padding-block: 0.6em;
+    border-bottom: 1px dashed var(--line-soft);
+    font-size: var(--fs-body);
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+
+  .modes-list__item span {
+    color: var(--oxide);
+    margin-right: 0.7em;
+  }
+
+  .modes-list__item--blue span {
+    color: var(--durer);
+  }
+
+  .timeline {
+    list-style: none;
+    max-width: 40em;
+  }
+
+  .about-notes {
+    list-style: none;
+  }
+
+  .about-company {
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--oxide);
+    background: var(--surface-raised);
+    padding: clamp(22px, 2.8vw, 34px);
+  }
+
+  .about-company > p {
+    font-size: var(--fs-body);
+    line-height: 1.8;
+    color: var(--ink-soft);
+    max-width: 46em;
+    margin-bottom: 1.2em;
+  }
+
+  .about-company__links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6em;
+  }
+
+  .about-company__links a {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--track-wide);
+    color: var(--durer);
+  }
+
+  .about-contact__text {
+    font-size: var(--fs-body);
+    line-height: 1.9;
+    color: var(--ink-soft);
+    max-width: 34em;
+    margin-bottom: 1.8em;
+  }
+
+  @media (max-width: 860px) {
+    .about-head__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .portrait-plate {
+      max-width: 420px;
+    }
+
+    .modes-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

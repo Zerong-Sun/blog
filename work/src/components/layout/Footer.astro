@@ -1,0 +1,115 @@
+---
+import { site, socials, company } from '../../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__identity">
+        <p class="label-soft">Colophon</p>
+        <p class="colophon">{site.colophon}</p>
+      </div>
+
+      <div class="site-footer__contact">
+        <p class="label-soft">Company</p>
+        <a href={company.url} class="link-etch contact-email" target="_blank" rel="noreferrer">
+          {company.name} · {company.url.replace('https://', '')}
+        </a>
+        <a href={`mailto:${company.email}`} class="footer-small company-email">
+          {company.email}
+        </a>
+      </div>
+
+      <div class="site-footer__links">
+        <p class="label-soft">Elsewhere</p>
+        <ul>
+          {
+            socials.map((s) => (
+              <li>
+                <a href={s.href} class="link-etch" target={s.label === 'Email' ? undefined : '_blank'} rel="noreferrer">
+                  {s.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="footer-small">
+        © {new Date().getFullYear()} {site.name}. Printed on paper, revised in public.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    margin-top: var(--space-section);
+    padding-block: clamp(48px, 7vw, 80px) 40px;
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: clamp(24px, 4vw, 64px);
+  }
+
+  .colophon {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-top: 0.6em;
+  }
+
+  .contact-email {
+    display: inline-block;
+    margin-top: 0.6em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    color: var(--durer);
+  }
+
+  .company-email {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: var(--track-wide);
+    color: var(--ink-faint);
+  }
+
+  .footer-small {
+    font-size: var(--fs-small);
+    color: var(--ink-faint);
+    margin-top: 0.4em;
+  }
+
+  .site-footer__links ul {
+    list-style: none;
+    margin-top: 0.6em;
+  }
+
+  .site-footer__links li {
+    margin-top: 0.35em;
+  }
+
+  .site-footer__links a {
+    font-size: var(--fs-small);
+    color: var(--ink-soft);
+  }
+
+  .site-footer__bottom {
+    margin-top: clamp(40px, 6vw, 64px);
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  @media (max-width: 760px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

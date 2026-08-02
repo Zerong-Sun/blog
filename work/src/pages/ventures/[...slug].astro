@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import StatusTag from '../../components/design/StatusTag.astro';
+import SectionRule from '../../components/design/SectionRule.astro';
+import { formatDate } from '../../lib/format';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () => {
+  const ventures = await getCollection('ventures');
+  return ventures.map((venture) => ({
+    params: { slug: venture.slug },
+    props: { venture },
+  }));
+}) satisfies GetStaticPaths;
+
+const { venture } = Astro.props;
+const { data } = venture;
+const { Content } = await venture.render();
+---
+
+<BaseLayout title={data.name} description={data.tagline}>
+  <article class="venture">
+    <header class="venture__head container container-main">
+      <p class="label">Venture · {data.status}</p>
+      <h1 class="venture__title font-display entry">{data.name}</h1>
+      <p class="venture__tagline entry delay-1">{data.tagline}</p>
+      <div class="venture__meta entry delay-2">
+        <StatusTag status={data.status} />
+        <time datetime={data.date.toISOString()} class="venture__date">
+          Since {data.date.getFullYear()}
+        </time>
+      </div>
+    </header>
+
+    <div class="venture__grid container container-main">
+      <aside class="venture__nav" aria-label="Venture sections">
+        <p class="label-soft">Sections</p>
+        <ul>
+          <li><a href="#problem" class="toc-link">Problem</a></li>
+          <li><a href="#thesis" class="toc-link">Thesis</a></li>
+          <li><a href="#approach" class="toc-link">Approach</a></li>
+          <li><a href="#progress" class="toc-link">Progress</a></li>
+          <li><a href="#open" class="toc-link">Open Questions</a></li>
+          <li><a href="#updates" class="toc-link">Updates</a></li>
+        </ul>
+      </aside>
+
+      <div class="venture__body">
+        <section id="problem" class="venture__section">
+          <h2 class="venture__section-title font-display">Problem</h2>
+          <p class="venture__section-text">{data.problem}</p>
+        </section>
+
+        <section id="thesis" class="venture__section">
+          <h2 class="venture__section-title font-display">Thesis</h2>
+          <p class="venture__section-text">{data.thesis}</p>
+        </section>
+
+        <section id="approach" class="venture__section">
+          <h2 class="venture__section-title font-display">Approach</h2>
+          <ul class="venture__list">
+            {data.approach.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section id="progress" class="venture__section">
+          <h2 class="venture__section-title font-display">Progress</h2>
+          <ul class="venture__list">
+            {data.progress.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section id="open" class="venture__section">
+          <h2 class="venture__section-title font-display">Open Questions</h2>
+          <ul class="venture__list venture__list--open">
+            {data.openQuestions.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        {data.contact && (
+          <section class="venture__section">
+            <h2 class="venture__section-title font-display">Contact</h2>
+            <p class="venture__section-text">{data.contact}</p>
+          </section>
+        )}
+
+        <SectionRule />
+
+        <section id="updates" class="venture__updates">
+          <h2 class="venture__section-title font-display">Updates</h2>
+          <div class="venture__log">
+            <Content />
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .venture__head {
+    padding-top: clamp(48px, 6vw, 80px);
+    padding-bottom: clamp(32px, 4vw, 56px);
+  }
+
+  .venture__head > .label {
+    display: block;
+    margin-bottom: 1em;
+  }
+
+  .venture__title {
+    font-size: clamp(30px, 4vw, 46px);
+    max-width: 18em;
+    margin-bottom: 0.5em;
+  }
+
+  .venture__tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(18px, 2vw, 23px);
+    color: var(--oxide);
+    margin-bottom: 1.5em;
+  }
+
+  .venture__meta {
+    display: flex;
+    align-items: center;
+    gap: 1.4em;
+  }
+
+  .venture__date {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--track-wide);
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .venture__grid {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 56px);
+    align-items: start;
+  }
+
+  .venture__nav {
+    position: sticky;
+    top: 110px;
+  }
+
+  .venture__nav > .label-soft {
+    display: block;
+    margin-bottom: 0.8em;
+  }
+
+  .venture__nav ul {
+    list-style: none;
+    border-left: 1px solid var(--line);
+  }
+
+  .venture__nav li {
+    margin: 0;
+  }
+
+  .venture__nav a {
+    display: block;
+    padding: 0.35em 0 0.35em 1em;
+    border-left: 1px solid transparent;
+    margin-left: -1px;
+    color: var(--ink-soft);
+    font-size: var(--fs-small);
+  }
+
+  .venture__nav a.active {
+    border-left-color: var(--prussian);
+    color: var(--prussian);
+  }
+
+  .venture__body {
+    min-width: 0;
+    max-width: 720px;
+  }
+
+  .venture__section {
+    padding-block: 1.6em;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .venture__section-title {
+    font-size: var(--fs-h3);
+    margin-bottom: 0.8em;
+    display: flex;
+    align-items: baseline;
+    gap: 0.7em;
+  }
+
+  .venture__section-title::before {
+    content: '';
+    width: 18px;
+    height: 1px;
+    background: var(--durer);
+    flex-shrink: 0;
+    transform: translateY(-0.35em);
+  }
+
+  .venture__section-text {
+    font-size: var(--fs-read);
+    line-height: var(--lh-read);
+    color: var(--ink-soft);
+  }
+
+  .venture__list {
+    list-style: none;
+  }
+
+  .venture__list li {
+    position: relative;
+    padding-left: 1.6em;
+    font-size: var(--fs-body);
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+
+  .venture__list li::before {
+    content: '·';
+    position: absolute;
+    left: 0.2em;
+    color: var(--durer);
+    font-weight: 700;
+  }
+
+  .venture__list--open li::before {
+    content: '?';
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  .venture__updates {
+    padding-top: 1.2em;
+  }
+
+  .venture__log {
+    margin-top: 1.4em;
+    font-size: var(--fs-body);
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+
+  .venture__log h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    margin-block: 1.4em 0.5em;
+    color: var(--ink);
+  }
+
+  .venture__log h3 {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--track-wide);
+    text-transform: uppercase;
+    color: var(--durer);
+    margin-block: 1.6em 0.4em;
+  }
+
+  .venture__log p {
+    margin-block: 0.8em;
+  }
+
+  .venture__log ul {
+    padding-left: 1.4em;
+    margin-block: 0.8em;
+  }
+
+  .venture__log li {
+    margin-block: 0.4em;
+  }
+
+  @media (max-width: 860px) {
+    .venture__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .venture__nav {
+      position: static;
+      border: 1px solid var(--line);
+      padding: 1em 1.2em;
+    }
+
+    .venture__nav ul {
+      border-left: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3em 1.2em;
+    }
+
+    .venture__nav li {
+      display: inline;
+    }
+
+    .venture__nav a {
+      display: inline;
+      padding: 0.2em;
+      border-left: none;
+      margin-left: 0;
+    }
+  }
+</style>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.venture__nav a'));
+  if (links.length) {
+    const onScroll = () => {
+      const pos = window.scrollY + 120;
+      let current = '';
+      for (const link of links) {
+        const el = document.getElementById(link.getAttribute('href')!.slice(1));
+        if (el && el.offsetTop <= pos) current = link.getAttribute('href')!.slice(1);
+      }
+      links.forEach((l) =>
+        l.classList.toggle('active', l.getAttribute('href')!.slice(1) === current),
+      );
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>

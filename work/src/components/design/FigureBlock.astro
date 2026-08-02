@@ -1,0 +1,58 @@
+---
+interface Props {
+  caption?: string;
+  credit?: string;
+}
+const { caption, credit } = Astro.props;
+---
+
+<figure class="figure-block reveal">
+  <div class="figure-block__frame plate plate-ink">
+    <slot name="image" />
+  </div>
+  <figcaption>
+    {caption && <span class="figure-block__caption">{caption}</span>}
+    {credit && <span class="figure-block__credit">{credit}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .figure-block {
+    margin-block: 2.6em;
+  }
+
+  .figure-block__frame {
+    position: relative;
+    padding: 10px;
+  }
+
+  .figure-block__frame ::slotted(img),
+  .figure-block__frame ::slotted(svg),
+  .figure-block__frame ::slotted(video) {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line-soft);
+  }
+
+  .figure-block figcaption {
+    margin-top: 0.8em;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1em;
+    flex-wrap: wrap;
+  }
+
+  .figure-block__caption {
+    font-size: var(--fs-small);
+    color: var(--ink-soft);
+  }
+
+  .figure-block__credit {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: var(--track-wide);
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+</style>

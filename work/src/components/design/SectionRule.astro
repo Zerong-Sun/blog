@@ -1,0 +1,57 @@
+---
+interface Props {
+  label?: string;
+  center?: boolean;
+}
+const { label, center = false } = Astro.props;
+---
+
+<div class={`section-rule ${center ? 'section-rule--center' : ''}`}>
+  <span class="rule-etch"></span>
+  {label && (
+    <>
+      <span class="rule-mark" aria-hidden="true"></span>
+      <span class="label-soft rule-label">{label}</span>
+      <span class="rule-mark" aria-hidden="true"></span>
+    </>
+  )}
+  <span class="rule-etch"></span>
+</div>
+
+<style>
+  .section-rule {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin-block: clamp(40px, 6vw, 64px);
+    color: var(--ink-faint);
+  }
+
+  .section-rule--center {
+    justify-content: center;
+  }
+
+  .rule-etch {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--line-strong) 25%,
+      var(--line-strong) 75%,
+      transparent
+    );
+  }
+
+  .rule-mark {
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--durer);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .rule-label {
+    white-space: nowrap;
+  }
+</style>

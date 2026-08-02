@@ -1,0 +1,42 @@
+---
+interface Props {
+  title?: string;
+  kind?: string;
+}
+const { title = 'Note', kind } = Astro.props;
+---
+
+<aside class="margin-note" aria-label={title}>
+  {kind && <span class="label-soft margin-note__kind">{kind}</span>}
+  <span class="label-soft margin-note__title">{title}</span>
+  <div class="margin-note__body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .margin-note {
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--durer);
+    background: var(--surface-sunken);
+    padding: 1.1em 1.2em;
+    margin-block: 2em;
+    max-width: var(--max-w-read);
+  }
+
+  .margin-note__kind {
+    display: block;
+    margin-bottom: 0.35em;
+  }
+
+  .margin-note__title {
+    display: block;
+    margin-bottom: 0.7em;
+  }
+
+  .margin-note__body {
+    font-size: var(--fs-small);
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+</style>

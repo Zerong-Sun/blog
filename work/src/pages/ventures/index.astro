@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import VentureCard from '../../components/home/VentureCard.astro';
+import SectionRule from '../../components/design/SectionRule.astro';
+import { ventureTags } from '../../data/site';
+
+const ventures = (await getCollection('ventures')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout
+  title="Ventures"
+  description="Bigo — design infrastructure for programmable biological materials."
+>
+  <section class="ventures-head section container container-main">
+    <p class="label">The Atelier</p>
+    <h1 class="font-display ventures-head__title entry">Ventures in the Open</h1>
+    <p class="ventures-head__intro entry delay-1">
+      Built slowly, documented honestly, revised in public.
+    </p>
+  </section>
+
+  <SectionRule />
+
+  <section class="section container container-main">
+    <ul class="ventures-grid">
+      {ventures.map((venture) => (
+        <li><VentureCard venture={venture} /></li>
+      ))}
+    </ul>
+
+    <div class="ventures-principles">
+      <h2 class="font-display">Working principles</h2>
+      <ul>
+        {ventureTags.map((t) => <li class="tag-chip">{t}</li>)}
+      </ul>
+      <p>
+        Each venture below follows the same rhythm: name the problem, state the
+        thesis, show the approach, report honest progress, and keep the open
+        questions open.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ventures-head__title {
+    font-size: var(--fs-page);
+    margin-block: 0.5em 0.6em;
+  }
+
+  .ventures-head__intro {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(17px, 1.8vw, 21px);
+    color: var(--ink-soft);
+  }
+
+  .ventures-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(20px, 2.6vw, 32px);
+  }
+
+  .ventures-grid li {
+    height: 100%;
+  }
+
+  .ventures-principles {
+    margin-top: clamp(48px, 6vw, 80px);
+    border-top: 1px solid var(--line);
+    padding-top: 2em;
+  }
+
+  .ventures-principles h2 {
+    font-size: var(--fs-h2);
+    margin-bottom: 1em;
+  }
+
+  .ventures-principles ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin-bottom: 1.4em;
+  }
+
+  .ventures-principles p {
+    font-size: var(--fs-body);
+    line-height: 1.8;
+    color: var(--ink-soft);
+    max-width: 40em;
+  }
+
+  @media (max-width: 720px) {
+    .ventures-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

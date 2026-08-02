@@ -1,0 +1,74 @@
+---
+interface Props {
+  period?: string;
+  kind?: string;
+}
+const { period, kind } = Astro.props;
+---
+
+<li class="timeline-item reveal">
+  <span class="timeline-item__marker" aria-hidden="true"></span>
+  <div class="timeline-item__content">
+    <div class="timeline-item__meta">
+      {period && <span class="timeline-item__period">{period}</span>}
+      {kind && <span class="label-soft">{kind}</span>}
+    </div>
+    <div class="timeline-item__body">
+      <slot />
+    </div>
+  </div>
+</li>
+
+<style>
+  .timeline-item {
+    list-style: none;
+    position: relative;
+    padding-left: 2.2em;
+    padding-bottom: 2.2em;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 6px;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .timeline-item:last-child::before {
+    bottom: 50%;
+  }
+
+  .timeline-item__marker {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--prussian);
+    background: var(--surface);
+    transform: rotate(45deg);
+  }
+
+  .timeline-item__meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9em;
+    margin-bottom: 0.35em;
+  }
+
+  .timeline-item__period {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--track-wide);
+    color: var(--durer);
+  }
+
+  .timeline-item__body {
+    font-size: var(--fs-body);
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+</style>

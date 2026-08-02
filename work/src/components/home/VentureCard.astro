@@ -1,0 +1,112 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import StatusTag from '../design/StatusTag.astro';
+import { base } from '../../data/site';
+
+interface Props {
+  venture: CollectionEntry<'ventures'>;
+}
+const { venture } = Astro.props;
+const { slug, data } = venture;
+---
+
+<article class="venture-card card-hover reveal">
+  <a href={`${base}ventures/${slug}/`} class="venture-card__link">
+    <header class="venture-card__head">
+      <StatusTag status={data.status} />
+      <time datetime={data.date.toISOString()} class="venture-card__date">
+        {data.date.getFullYear()}
+      </time>
+    </header>
+
+    <h3 class="venture-card__title">{data.name}</h3>
+    <p class="venture-card__tagline">{data.tagline}</p>
+
+    <p class="venture-card__problem">
+      <span class="label-soft">Problem</span>
+      {data.problem}
+    </p>
+
+    <footer class="venture-card__foot">
+      <ul class="venture-card__tags">
+        {data.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </footer>
+  </a>
+</article>
+
+<style>
+  .venture-card {
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--oxide);
+    background: var(--surface-raised);
+    padding: clamp(20px, 2.5vw, 30px);
+    height: 100%;
+  }
+
+  .venture-card__link {
+    display: block;
+    height: 100%;
+  }
+
+  .venture-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.1em;
+  }
+
+  .venture-card__date {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: var(--track-wide);
+    color: var(--ink-faint);
+  }
+
+  .venture-card__title {
+    font-size: var(--fs-card);
+    margin-bottom: 0.35em;
+  }
+
+  .venture-card__tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--oxide);
+    margin-bottom: 1em;
+  }
+
+  .venture-card__problem {
+    font-size: var(--fs-small);
+    line-height: 1.75;
+    color: var(--ink-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .venture-card__problem .label-soft {
+    display: block;
+    margin-bottom: 0.35em;
+  }
+
+  .venture-card__foot {
+    margin-top: 1.3em;
+    padding-top: 0.9em;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .venture-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    list-style: none;
+  }
+
+  .venture-card__tags li {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    color: var(--durer);
+  }
+</style>

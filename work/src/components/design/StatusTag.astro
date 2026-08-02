@@ -1,0 +1,53 @@
+---
+interface Props {
+  status: 'Idea' | 'Prototype' | 'Beta' | 'Live';
+  as?: 'span' | 'li';
+}
+
+const { status } = Astro.props;
+const Tag = Astro.props.as ?? 'span';
+---
+
+<Tag class={`status-tag status-tag--${status.toLowerCase()}`}>
+  <span class="status-tag__dot" aria-hidden="true"></span>
+  {status}
+</Tag>
+
+<style>
+  .status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: var(--track-wider);
+    text-transform: uppercase;
+    padding: 0.35em 0.85em;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    background: var(--surface-raised);
+  }
+
+  .status-tag__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+  }
+
+  .status-tag--idea .status-tag__dot {
+    background: var(--gold);
+  }
+
+  .status-tag--prototype .status-tag__dot {
+    background: var(--durer);
+  }
+
+  .status-tag--beta .status-tag__dot {
+    background: var(--prussian);
+  }
+
+  .status-tag--live .status-tag__dot {
+    background: var(--success);
+  }
+</style>
