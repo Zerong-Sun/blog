@@ -8,6 +8,8 @@ tags:
 description: "从 ALK 靶点发现到伴随诊断同步审批，梳理克唑替尼代表的精准靶向药研发范式。"
 descriptionEn: "From ALK target discovery to companion-diagnostic co-approval, a look at the precision targeted-drug paradigm Crizotinib represents."
 image: "/images/covers/2025-06-01-crizotinib-precision-targeted-drug-development.jpg"
+category: "academic"
+series: "course-notes"
 ---
 
 ![南方科技大学](/assets/notes/crizotinib/image1.jpeg)

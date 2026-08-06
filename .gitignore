@@ -7,6 +7,7 @@ dist/
 .env.*
 public/contact/
 public/notes/*/
+public/en/
 
 # work 子站点构建产物
 work/node_modules/

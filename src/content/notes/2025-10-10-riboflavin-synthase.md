@@ -6,6 +6,8 @@ tags:
   - "biochemistry"
   - "proteinstructure"
 image: "/images/covers/2025-10-10-riboflavin-synthase.jpg"
+category: "academic"
+series: "literature-review"
 ---
 # Riboflavin Synthase: Structure and Mechanism
 

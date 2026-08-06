@@ -9,7 +9,7 @@ tags:
 description: "登顶乞力马扎罗 Uhuru peak 前后，记住的却是旱季瘦牛、长腿鸡、殖民带来的瘤牛与家鸦，以及山脚下的咖啡园。"
 descriptionEn: "Around summiting Kilimanjaro's Uhuru Peak, what stayed were the thin dry-season cattle, long-legged chickens, colonial zebu and house crows, and the coffee farms at the mountain's foot."
 image: "/images/covers/2026-03-06-tanzania-kilimanjaro.jpg"
-category: "travel"
+category: "trips"
 ---
 
 Jambo！

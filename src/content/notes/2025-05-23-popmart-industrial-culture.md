@@ -4,7 +4,7 @@ titleEn: "Pop Mart: Industrial Foundations and Cultural Premium"
 date: "2025-05-23"
 tags: []
 image: "/images/covers/2025-05-23-popmart-industrial-culture.jpg"
-category: "food"
+category: "trips"
 ---
 闲逛到泡泡玛特，转了三圈越看越稀奇，别说外国人，把我这个老中也钓成翘嘴：鎏光、仿瓷、夜光、磁吸面具….
 这才突然意识到它的高增长和高pe不是没有道理。

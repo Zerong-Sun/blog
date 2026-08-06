@@ -53,6 +53,7 @@
 .sign-nav-item--lilac.is-active { background: var(--lilac); color: #fff; }
 .sign-nav-item--mustard.is-active { background: var(--mustard); color: var(--forest); }
 .sign-nav-item--teal.is-active { background: var(--teal); color: var(--forest); }
+.sign-nav-item--coral.is-active { background: var(--coral); color: var(--forest); }
 
 .sign-nav-item:hover {
   transform: translateY(-1px);

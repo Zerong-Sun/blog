@@ -24,12 +24,12 @@ function ok(msg) {
 
 const noteFiles = fs.readdirSync(NOTES).filter((f) => f.endsWith('.md'));
 const publishedNoteFiles = noteFiles.filter((f) => !/^draft:\s*true/m.test(fs.readFileSync(path.join(NOTES, f), 'utf8')));
-if (publishedNoteFiles.length < 25) fail(`Expected at least 25 published notes, got ${publishedNoteFiles.length}`);
+if (publishedNoteFiles.length < 60) fail(`Expected at least 60 published notes, got ${publishedNoteFiles.length}`);
 else ok(`${publishedNoteFiles.length} published notes (${noteFiles.length - publishedNoteFiles.length} draft)`);
 
 let withImage = 0;
 let brokenFm = 0;
-const categories = { food: 0, travel: 0, cooking: 0, essay: 0, none: 0 };
+const categories = { trips: 0, cooking: 0, essay: 0, academic: 0, none: 0 };
 
 for (const file of noteFiles) {
   const raw = fs.readFileSync(path.join(NOTES, file), 'utf8');
@@ -50,7 +50,7 @@ for (const file of noteFiles) {
   else categories.none++;
 }
 
-if (withImage !== 26) fail(`Expected 26 notes with image frontmatter, got ${withImage}`);
+if (withImage !== 27) fail(`Expected 27 notes with image frontmatter, got ${withImage}`);
 else ok('All notes have image frontmatter');
 
 if (brokenFm === 0) ok('No broken tag/image frontmatter');
@@ -58,10 +58,10 @@ if (brokenFm === 0) ok('No broken tag/image frontmatter');
 const coverCount = fs.existsSync(COVERS)
   ? fs.readdirSync(COVERS).filter((f) => f.endsWith('.jpg')).length
   : 0;
-if (coverCount !== 26) fail(`Expected 26 cover JPGs, got ${coverCount}`);
-else ok('26 cover images on disk');
+if (coverCount !== 27) fail(`Expected 27 cover JPGs, got ${coverCount}`);
+else ok('27 cover images on disk');
 
-ok(`Categories: food=${categories.food} travel=${categories.travel} cooking=${categories.cooking} essay=${categories.essay} uncategorized=${categories.none}`);
+ok(`Categories: trips=${categories.trips} cooking=${categories.cooking} essay=${categories.essay} academic=${categories.academic} uncategorized=${categories.none}`);
 
 const requiredDist = [
   'index.html',
@@ -69,8 +69,10 @@ const requiredDist = [
   'about/index.html',
   'en/about/index.html',
   'notes/index.html',
-  'notes/category/food/index.html',
+  'notes/category/trips/index.html',
+  'notes/category/academic/index.html',
   'notes/2026-07-30-world-spice-cooking-handbook/index.html',
+  'notes/2026-08-03-dessert-recipes-handbook/index.html',
   'notes/byd-cairo/index.html',
   'contact/index.html',
   '404.html',

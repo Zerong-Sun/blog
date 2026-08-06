@@ -6,7 +6,7 @@ tags:
   - "潮汕"
   - "广东"
 image: "/images/covers/2025-05-23-shantou-chi-chi-chi.jpg"
-category: "food"
+category: "trips"
 ---
 # 汕头！7.1-7.3
 

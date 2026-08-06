@@ -8,6 +8,8 @@ tags:
 description: "DBIF 动态 PET 在肝脏炎症与肺肿瘤药代动力学建模中的概念、方法与临床意义。"
 descriptionEn: "Concepts, methods, and clinical relevance of dual-blood-input-function dynamic PET for modeling liver inflammation and lung tumor pharmacokinetics."
 image: "/images/covers/2024-11-19-dual-blood-input-function-dynamic-pet.jpg"
+category: "academic"
+series: "course-notes"
 ---
 
 根据《QP Pre ppt》整理 | Zerong SUN, Qi WANG | 2024-11-19

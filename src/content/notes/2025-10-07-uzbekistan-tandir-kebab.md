@@ -9,7 +9,7 @@ tags:
 description: "在乌兹别克斯坦旅游部官网一个不起眼的角落发现坦德尔烤肉，于城郊半地下小店尝到炭火、杜松与羊脂交织出的野性奶香。"
 descriptionEn: "Discovered tandir kebab in a corner of Uzbekistan's tourism ministry site and tasted charcoal, juniper, and lamb-fat richness at a half-basement shop on the city's edge."
 image: "/images/covers/2025-10-07-uzbekistan-tandir-kebab.jpg"
-category: "food"
+category: "trips"
 ---
 
 在乌兹别克斯坦旅游部官网的一个不起眼的角落，我偶然看到一篇文章："坦德尔烤肉（Tandir Kebab）——真正游牧民族的菜肴。"结尾还有一句："那么，最终的选择还是留给真正的美食家和肉食爱好者吧。"成功激起本肉食专家的兴趣。

@@ -2,8 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import NoteCard from '../components/NoteCard.astro';
+import AcademicCategoryPage from './AcademicCategoryPage.astro';
 import { getNotesByCategory } from '../lib/notes';
-import { t, isCategoryKey, type Locale, type CategoryKey } from '../lib/locale';
+import { t, isCategoryKey, type Locale } from '../lib/locale';
+import type { Note } from '../lib/notes';
 
 interface Props {
   category: string;
@@ -16,27 +18,38 @@ if (!isCategoryKey(category)) {
   throw new Error(`Invalid category: ${category}`);
 }
 
+const isAcademic = category === 'academic';
 const ui = t(locale);
-const notes = await getNotesByCategory(category);
 const catUi = ui.categories[category];
+
+let notes: Note[] = [];
+if (!isAcademic) {
+  notes = await getNotesByCategory(category);
+}
 const variants = ['wood', 'sign', 'paper'] as const;
 ---
 
-<BaseLayout title={catUi.label} description={catUi.description} locale={locale}>
-  <PageHeader title={catUi.label} eyebrow={catUi.description} underline="mustard" />
+{
+  isAcademic ? (
+    <AcademicCategoryPage category={category} locale={locale} />
+  ) : (
+    <BaseLayout title={catUi.label} description={catUi.description} locale={locale}>
+      <PageHeader title={catUi.label} eyebrow={catUi.description} underline="mustard" />
 
-  <section class="container-page pb-16">
-    <p class="meta-text mb-6">{notes.length} {ui.notes.count}</p>
-    {
-      notes.length === 0 ? (
-        <p class="text-ink-muted">{locale === 'zh' ? '暂无文章' : 'No posts yet.'}</p>
-      ) : (
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
-          {notes.map((note, i) => (
-            <NoteCard note={note} variant={variants[i % 3]} locale={locale} />
-          ))}
-        </div>
-      )
-    }
-  </section>
-</BaseLayout>
+      <section class="container-page pb-16">
+        <p class="meta-text mb-6">{notes.length} {ui.notes.count}</p>
+        {
+          notes.length === 0 ? (
+            <p class="text-ink-muted">{locale === 'zh' ? '暂无文章' : 'No posts yet.'}</p>
+          ) : (
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+              {notes.map((note, i) => (
+                <NoteCard note={note} variant={variants[i % 3]} locale={locale} />
+              ))}
+            </div>
+          )
+        }
+      </section>
+    </BaseLayout>
+  )
+}

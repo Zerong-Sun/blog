@@ -8,6 +8,8 @@ tags:
 description: "Group 13 proposal on esports mouse use, wrist kinematics, and OpenSim load simulation."
 descriptionZh: "第 13 组关于电竞鼠标使用、腕部运动学与 OpenSim 负荷模拟的研究提案。"
 image: "/images/covers/2025-06-01-group13-esports-wrist-biomechanics-proposal.jpg"
+category: "academic"
+series: "research-proposal"
 ---
 
 **Group 13 Proposal**  

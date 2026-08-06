@@ -42,7 +42,7 @@ export function switchLocalePath(currentPath: string, target: Locale): string {
   return stripped.endsWith('/') ? stripped : `${stripped}/`;
 }
 
-export const categoryKeys = ['food', 'travel', 'cooking', 'essay'] as const;
+export const categoryKeys = ['trips', 'cooking', 'essay', 'academic'] as const;
 export type CategoryKey = (typeof categoryKeys)[number];
 
 export function isCategoryKey(key: string): key is CategoryKey {

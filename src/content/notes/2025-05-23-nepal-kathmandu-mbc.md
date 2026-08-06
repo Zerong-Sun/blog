@@ -3,9 +3,9 @@ title: "尼泊尔：加都和MBC"
 titleEn: "Nepal: Kathmandu and the MBC Trail"
 date: "2025-05-23"
 tags:
-  - "travel"
+  - "trips"
 image: "/images/covers/2025-05-23-nepal-kathmandu-mbc.jpg"
-category: "travel"
+category: "trips"
 ---
 # MBC 2024.9.28-10.9
 

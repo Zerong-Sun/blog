@@ -8,6 +8,8 @@ tags:
 description: "Review of reservoir computing with ionic memristors—fundamentals, MRC, and applications."
 descriptionZh: "离子忆阻储层计算综述——基础、多任务储层计算与典型应用。"
 image: "/images/covers/2024-06-04-ionic-memristor-reservoir-computing-review.jpg"
+category: "academic"
+series: "literature-review"
 ---
 
 ## Abstract

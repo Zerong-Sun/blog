@@ -13,10 +13,10 @@ const pathname = Astro.url.pathname;
 
 const navItems = [
   { key: 'home', href: localePath(locale, '/') },
-  { key: 'food', href: localePath(locale, '/notes/category/food/') },
-  { key: 'travel', href: localePath(locale, '/notes/category/travel/') },
+  { key: 'trips', href: localePath(locale, '/notes/category/trips/') },
   { key: 'cooking', href: localePath(locale, '/notes/category/cooking/') },
   { key: 'essay', href: localePath(locale, '/notes/category/essay/') },
+  { key: 'academic', href: localePath(locale, '/notes/category/academic/') },
   { key: 'about', href: localePath(locale, '/about/') },
 ] as const;
 
@@ -27,7 +27,7 @@ function isActive(href: string) {
   return pathname === href || pathname.startsWith(href);
 }
 
-const colorCycle = ['brick', 'sky', 'moss', 'mustard', 'lilac', 'teal'];
+const colorCycle = ['brick', 'sky', 'moss', 'mustard', 'lilac', 'teal', 'coral'];
 
 // 切换按钮:链接到"工作"站点(blue-engraving, 部署在 /work/)
 const workSiteHref = '/work/';

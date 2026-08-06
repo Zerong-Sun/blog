@@ -6,6 +6,8 @@ tags:
   - "neuroscience"
   - "drugdesign"
 image: "/images/covers/2025-11-27-mu-opioid-receptor.jpg"
+category: "academic"
+series: "literature-review"
 ---
 # Mu-Opioid Receptor Preference and Selectivity Mechanisms
 

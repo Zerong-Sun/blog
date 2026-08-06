@@ -41,6 +41,7 @@ const COVER_SOURCES = {
   '2026-05-31-eu-china-trade-war': 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1400&h=933&fit=crop&q=85',
   '2026-06-02-altitude-sickness-medication-memo': 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&h=933&fit=crop&q=85',
   '2026-07-30-world-spice-cooking-handbook': 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1400&h=933&fit=crop&q=85',
+  '2026-08-03-dessert-recipes-handbook': 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=1400&h=933&fit=crop&q=85',
 };
 
 const WIDTH = 1200;

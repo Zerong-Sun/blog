@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import NoteCard from '../components/NoteCard.astro';
+import { getNotesByCategory, localizedNote } from '../lib/notes';
+import { t, type Locale, type CategoryKey } from '../lib/locale';
+
+interface Props {
+  category: CategoryKey;
+  locale: Locale;
+}
+
+const { category, locale } = Astro.props;
+const ui = t(locale);
+const notes = await getNotesByCategory(category);
+
+function stripMarkdown(md: string): string {
+  return md
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[#*`>_~|]/g, ' ')
+    .replace(/^\s*[-+]\s+/gm, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const index = notes.map((note) => {
+  const data = localizedNote(note, locale);
+  return {
+    slug: note.slug,
+    title: data.title,
+    description: data.description ?? '',
+    tags: note.data.tags,
+    year: note.data.date.getFullYear(),
+    dateISO: note.data.date.toISOString().slice(0, 10),
+    series: note.data.series ?? '',
+    text: stripMarkdown(note.body ?? ''),
+  };
+});
+
+const allTags = [...new Set(notes.flatMap((n) => n.data.tags))].sort((a, b) => a.localeCompare(b));
+const allYears = [...new Set(notes.map((n) => n.data.date.getFullYear()))].sort((a, b) => b - a);
+const allSeries = [...new Set(notes.map((n) => n.data.series).filter((s): s is string => !!s))].sort((a, b) => a.localeCompare(b));
+const variants = ['wood', 'sign', 'paper'] as const;
+const catUi = ui.categories[category];
+const indexJson = JSON.stringify(index);
+---
+
+<BaseLayout title={catUi.label} description={catUi.description} locale={locale}>
+  <PageHeader title={catUi.label} eyebrow={catUi.description} underline="brick" />
+
+  <section class="container-page pb-16" id="academic-browser">
+    <p class="meta-text mb-6">{notes.length} {ui.notes.count}</p>
+
+    <div class="mb-10 flex flex-col gap-4" data-assemble>
+      <div class="flex flex-wrap items-center gap-3">
+        <label for="academic-search" class="font-ui text-sm font-bold uppercase tracking-wider text-ink-muted shrink-0">
+          {ui.notes.search}
+        </label>
+        <input
+          id="academic-search"
+          type="search"
+          class="flex-1 min-w-[220px] px-3 py-2 border-2 border-ink/60 rounded-small bg-board font-ui text-sm focus:outline-none focus:border-ink"
+          placeholder={ui.notes.searchPlaceholder}
+        />
+        <select
+          id="academic-sort"
+          class="px-3 py-2 border-2 border-ink/60 rounded-small bg-board font-ui text-sm focus:outline-none focus:border-ink"
+        >
+          <option value="newest">{ui.notes.sortNewest}</option>
+          <option value="oldest">{ui.notes.sortOldest}</option>
+          <option value="title">{ui.notes.sortTitle}</option>
+        </select>
+        <select
+          id="academic-year"
+          class="px-3 py-2 border-2 border-ink/60 rounded-small bg-board font-ui text-sm focus:outline-none focus:border-ink"
+        >
+          <option value="">{ui.notes.filterByDate}</option>
+          {allYears.map((y) => <option value={y}>{y}</option>)}
+        </select>
+        <button
+          id="academic-reset"
+          type="button"
+          class="sign-btn sign-btn--teal !py-2 !px-3 !text-sm"
+        >
+          {ui.notes.reset}
+        </button>
+      </div>
+
+      {
+        allTags.length > 0 && (
+          <div class="flex flex-wrap items-center gap-2" data-filter="tags">
+            <span class="font-ui text-[11px] font-bold uppercase tracking-wider text-ink-muted mr-1">{ui.notes.filterByTag}</span>
+            {allTags.map((tag) => (
+              <button
+                type="button"
+                class="academic-chip font-ui text-xs font-semibold border-2 border-ink rounded-small px-2 py-0.5 bg-board text-ink transition-colors"
+                data-tag={tag}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        allSeries.length > 0 && (
+          <div class="flex flex-wrap items-center gap-2" data-filter="series">
+            <span class="font-ui text-[11px] font-bold uppercase tracking-wider text-ink-muted mr-1">{ui.notes.filterBySeries}</span>
+            {allSeries.map((s) => (
+              <button
+                type="button"
+                class="academic-chip font-ui text-xs font-semibold border-2 border-ink rounded-small px-2 py-0.5 bg-board text-ink transition-colors"
+                data-series={s}
+              >
+                {ui.notes.seriesLabel} · {s}
+              </button>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <p id="academic-empty" class="hidden text-ink-muted">{ui.notes.noResults}</p>
+
+    <div id="academic-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+      {notes.map((note, i) => (
+        <div class="academic-item" data-slug={note.slug}>
+          <NoteCard note={note} variant={variants[i % 3]} locale={locale} />
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script type="application/json" id="academic-index" set:html={indexJson} />
+
+<script is:inline>
+  (() => {
+    const section = document.getElementById('academic-browser');
+    if (!section) return;
+
+    const indexEl = document.getElementById('academic-index');
+    const index = JSON.parse(indexEl?.textContent || '[]');
+    const grid = document.getElementById('academic-grid');
+    const empty = document.getElementById('academic-empty');
+    const items = Array.from(grid?.querySelectorAll('.academic-item') || []);
+    const bySlug = new Map(index.map((n) => [n.slug, n]));
+
+    const state = {
+      query: '',
+      tags: new Set(),
+      series: new Set(),
+      year: '',
+      sort: 'newest',
+    };
+
+    function matches(item) {
+      const data = bySlug.get(item.dataset.slug) || { title: '', description: '', tags: [], year: '', series: '', text: '' };
+      const q = state.query.trim().toLowerCase();
+      if (q) {
+        const hay = [data.title, data.description, data.tags.join(' '), data.series, data.text].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (state.tags.size > 0 && ![...state.tags].some((t) => data.tags.includes(t))) return false;
+      if (state.series.size > 0 && ![...state.series].includes(data.series)) return false;
+      if (state.year && data.year !== Number(state.year)) return false;
+      return true;
+    }
+
+    function render() {
+      const visible = items.filter(matches);
+      visible.sort((a, b) => {
+        const da = bySlug.get(a.dataset.slug);
+        const db = bySlug.get(b.dataset.slug);
+        if (state.sort === 'title') return (da?.title || '').localeCompare(db?.title || '');
+        const diff = new Date(da?.dateISO || 0).getTime() - new Date(db?.dateISO || 0).getTime();
+        return state.sort === 'oldest' ? diff : -diff;
+      });
+      grid?.append(...visible);
+      items.forEach((el) => el.classList.toggle('hidden', !visible.includes(el)));
+      empty?.classList.toggle('hidden', visible.length > 0);
+    }
+
+    const search = document.getElementById('academic-search');
+    search?.addEventListener('input', () => {
+      state.query = search.value;
+      render();
+    });
+
+    const sort = document.getElementById('academic-sort');
+    sort?.addEventListener('change', () => {
+      state.sort = sort.value;
+      render();
+    });
+
+    const year = document.getElementById('academic-year');
+    year?.addEventListener('change', () => {
+      state.year = year.value;
+      render();
+    });
+
+    section.querySelectorAll('.academic-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const key = chip.dataset.tag !== undefined ? 'tags' : 'series';
+        const value = chip.dataset.tag ?? chip.dataset.series ?? '';
+        if (state[key].has(value)) {
+          state[key].delete(value);
+          chip.classList.remove('bg-brick', 'text-white');
+          chip.classList.add('bg-board', 'text-ink');
+        } else {
+          state[key].add(value);
+          chip.classList.add('bg-brick', 'text-white');
+          chip.classList.remove('bg-board', 'text-ink');
+        }
+        render();
+      });
+    });
+
+    const reset = document.getElementById('academic-reset');
+    reset?.addEventListener('click', () => {
+      state.query = '';
+      state.tags.clear();
+      state.series.clear();
+      state.year = '';
+      state.sort = 'newest';
+      if (search) search.value = '';
+      if (year) year.value = '';
+      if (sort) sort.value = 'newest';
+      section.querySelectorAll('.academic-chip').forEach((c) => {
+        c.classList.add('bg-board', 'text-ink');
+        c.classList.remove('bg-brick', 'text-white');
+      });
+      render();
+    });
+
+    render();
+  })();
+</script>

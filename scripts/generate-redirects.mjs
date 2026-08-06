@@ -33,6 +33,10 @@ const NOTE_REDIRECTS = {
 /** @type {Record<string, string>} */
 const PAGE_REDIRECTS = {
   contact: '/about/',
+  'notes/category/food': '/notes/category/trips/',
+  'notes/category/travel': '/notes/category/trips/',
+  'en/notes/category/food': '/en/notes/category/trips/',
+  'en/notes/category/travel': '/en/notes/category/trips/',
 };
 
 function writeRedirect(relativeDir, target) {

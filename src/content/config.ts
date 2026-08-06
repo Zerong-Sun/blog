@@ -1,6 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 
-const categories = ['food', 'travel', 'cooking', 'essay'] as const;
+const categories = ['trips', 'cooking', 'essay', 'academic'] as const;
 
 const notes = defineCollection({
   type: 'content',
@@ -16,6 +16,7 @@ const notes = defineCollection({
     image: z.string().optional(),
     location: z.string().optional(),
     category: z.enum(categories).optional(),
+    series: z.string().optional(),
     draft: z.boolean().optional().default(false),
   }),
 });

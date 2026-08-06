@@ -2,7 +2,7 @@
 import CategoryPage from '../../../../components/CategoryPage.astro';
 
 export async function getStaticPaths() {
-  const cats = ['food', 'travel', 'cooking', 'essay'] as const;
+  const cats = ['trips', 'cooking', 'essay', 'academic'] as const;
   return cats.map((category) => ({ params: { category } }));
 }
 
