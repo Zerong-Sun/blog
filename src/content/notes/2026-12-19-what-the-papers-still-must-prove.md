@@ -1,7 +1,7 @@
 ---
-title: "论文还必须证明什么"
-titleEn: "What the Papers Still Have to Prove"
-date: "2026-12-19T23:30:00+08:00"
+title: "12.16　立场已经选定，推论还要逐步证明"
+titleEn: "The Positions Are Chosen; the Inferences Still Need Proof · Dec 16"
+date: "2026-12-16T23:00:00+08:00"
 tags:
   - "AGI"
   - "政治哲学"
@@ -12,7 +12,7 @@ category: "essay"
 series: "我的立场与个人观点"
 ---
 
-[七项立场](/notes/2026-12-19-my-seven-philosophical-positions/)已经说明我选什么。论文要做的，是把每一步推论补到别人可以检查的程度。下面这些缺口，是我自己也承认还没有写完的地方。
+[决定可以交出，这一生不能代过](/notes/2026-12-19-my-seven-philosophical-positions/)已经说明我选什么。论文要做的，是把每一步推论补到别人可以检查的程度。下面这些缺口，是我自己也承认还没有写完的地方。
 
 ## 从“体验归我”到“应当听我说”
 
@@ -44,7 +44,7 @@ series: "我的立场与个人观点"
 
 论文不能把这项判断写成已经完成的科学证明。从“行为不足以证明意识”，走到“算法必无体验”，还需要关于体验载体的前提。这个前提要明示。同时，学术正文还要检验另一条较弱的路：即使读者暂不接受“算法必无体验”，是否仍能同意“任务授权不会自行产生政治资格”。后一句只需要说明，功能权限回答的是谁适合做事，政治资格回答的是谁有一份自己的生活要过。
 
-意识证据方面，[Butlin 等关于 AI 意识指标的论文](https://www.sciencedirect.com/science/article/pii/S1364661325002864)从相互竞争的理论寻找指标，并讨论行为证据的局限。这一方法本身不能证明一切算法都无意识。[美国国家科学院等关于神经类器官的报告](https://www.ncbi.nlm.nih.gov/books/NBK572242/)讨论结构、连接、复杂性和评价困难。口述中的大小比喻，只表示我个人何时开始认真追问，不能引用为科学阈值。更细的证明边界，见[算法本身为什么不会疼？](/notes/2026-12-19-why-algorithms-do-not-feel-pain/)。
+意识证据方面，[Butlin 等关于 AI 意识指标的论文](https://www.sciencedirect.com/science/article/pii/S1364661325002864)从相互竞争的理论寻找指标，并讨论行为证据的局限。这一方法本身不能证明一切算法都无意识。[美国国家科学院等关于神经类器官的报告](https://www.ncbi.nlm.nih.gov/books/NBK572242/)讨论结构、连接、复杂性和评价困难。口述中的大小比喻，只表示我个人何时开始认真追问，不能引用为科学阈值。更细的证明边界，见[一条规则写得出“我疼”，写不出谁在疼](/notes/2026-12-19-why-algorithms-do-not-feel-pain/)。
 
 ## 从“社会保有审核能力”到“可以宣称目前最好”
 
@@ -76,4 +76,4 @@ series: "我的立场与个人观点"
 
 这些缺口补上之前，七项立场仍然是我的选择。论文的任务，是让别人能够逐步检查：哪一步已经成立，哪一步还缺前提，哪一步只能停在目前的证据上。
 
-相关阅读：[我的七项哲学立场](/notes/2026-12-19-my-seven-philosophical-positions/)、[七项立场怎样改变各篇文章](/notes/2026-12-19-how-seven-positions-change-the-essays/)、[算法本身为什么不会疼？](/notes/2026-12-19-why-algorithms-do-not-feel-pain/)。
+相关阅读：[决定可以交出，这一生不能代过](/notes/2026-12-19-my-seven-philosophical-positions/)、[立场进入文章之后，评价标准怎样改写](/notes/2026-12-19-how-seven-positions-change-the-essays/)、[一条规则写得出“我疼”，写不出谁在疼](/notes/2026-12-19-why-algorithms-do-not-feel-pain/)。

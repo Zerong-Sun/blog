@@ -1,7 +1,7 @@
 ---
-title: "我的七项哲学立场"
-titleEn: "My Seven Philosophical Positions"
-date: "2026-12-19T23:40:00+08:00"
+title: "12.15　决定可以交出，这一生不能代过"
+titleEn: "Decisions Can Be Handed Over; This Life Cannot · Dec 15"
+date: "2026-12-15T22:00:00+08:00"
 tags:
   - "AGI"
   - "政治哲学"
@@ -90,4 +90,4 @@ A 的成员始终保留改变最高授权的权力。B 由系统长期治理。�
 
 这七项合在一起，就是开头那句话。决定可以交给更好的工具。生活仍由经历它的人来过。制度要回答的，是这些人怎样取得资源、怎样影响规则，以及在把事情交出去之后，还能否核实自己得到了什么。
 
-相关阅读：[论文还必须证明什么](/notes/2026-12-19-what-the-papers-still-must-prove/)、[七项立场怎样改变各篇文章](/notes/2026-12-19-how-seven-positions-change-the-essays/)、[算法本身为什么不会疼？](/notes/2026-12-19-why-algorithms-do-not-feel-pain/)、[当人类失去认知优势之后](/notes/2026-12-19-after-losing-cognitive-advantage/)。
+相关阅读：[立场已经选定，推论还要逐步证明](/notes/2026-12-19-what-the-papers-still-must-prove/)、[立场进入文章之后，评价标准怎样改写](/notes/2026-12-19-how-seven-positions-change-the-essays/)、[一条规则写得出“我疼”，写不出谁在疼](/notes/2026-12-19-why-algorithms-do-not-feel-pain/)、[当人类失去认知优势之后](/notes/2026-12-19-after-losing-cognitive-advantage/)。

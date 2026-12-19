@@ -53,7 +53,7 @@ tocDepth: 2
 
 本书依据作者原稿，以生成式人工智能辅助扩写、编辑和整理资料。正文以原稿立场为基础，新增论证和政策建议供作者审定。通用人工智能普及是全书的分析假设。文中数字算例用于演示推理，实证结果附篇内引注。部分文献依据摘要、机构说明或工作稿整理，阅读范围见各篇参考文献。中文研究稿尚待原文复核和同行评议，投稿时需按目标期刊要求确认署名、引注和使用人工智能的披露方式。
 
-作者本人的立场另见四篇：[我的七项哲学立场](/notes/2026-12-19-my-seven-philosophical-positions/)、[论文还必须证明什么](/notes/2026-12-19-what-the-papers-still-must-prove/)、[七项立场怎样改变各篇文章](/notes/2026-12-19-how-seven-positions-change-the-essays/)、[算法本身为什么不会疼？](/notes/2026-12-19-why-algorithms-do-not-feel-pain/)。
+作者本人的立场另见四篇：[决定可以交出，这一生不能代过](/notes/2026-12-19-my-seven-philosophical-positions/)、[立场已经选定，推论还要逐步证明](/notes/2026-12-19-what-the-papers-still-must-prove/)、[立场进入文章之后，评价标准怎样改写](/notes/2026-12-19-how-seven-positions-change-the-essays/)、[一条规则写得出“我疼”，写不出谁在疼](/notes/2026-12-19-why-algorithms-do-not-feel-pain/)。
 
 <a id="toc"></a>
 

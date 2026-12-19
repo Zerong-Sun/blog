@@ -1,7 +1,7 @@
 ---
-title: "算法本身为什么不会疼？"
-titleEn: "Why Algorithms Themselves Do Not Feel Pain"
-date: "2026-12-19T23:10:00+08:00"
+title: "12.17　一条规则写得出“我疼”，写不出谁在疼"
+titleEn: "A Rule Can Write “I Am in Pain,” Not Who Feels It · Dec 17"
+date: "2026-12-17T18:00:00+08:00"
 tags:
   - "AGI"
   - "政治哲学"
@@ -61,4 +61,4 @@ series: "我的立场与个人观点"
 
 我目前的哲学判断仍然是：作为算法和数值运算系统的 AI 没有第一人称体验。证明的边界也要同时写下。规则本身不是体验者；运行规则的装置是否可能有体验，取决于物理载体；在载体问题没有证完之前，政治上至少可以确定，任务授权不会自行产生政治权利。
 
-相关阅读：[我的七项哲学立场](/notes/2026-12-19-my-seven-philosophical-positions/)、[论文还必须证明什么](/notes/2026-12-19-what-the-papers-still-must-prove/)、[算法、疼痛与体验的归属](/notes/2026-12-19-after-losing-cognitive-advantage/#ch-04)。
+相关阅读：[决定可以交出，这一生不能代过](/notes/2026-12-19-my-seven-philosophical-positions/)、[立场已经选定，推论还要逐步证明](/notes/2026-12-19-what-the-papers-still-must-prove/)、[算法、疼痛与体验的归属](/notes/2026-12-19-after-losing-cognitive-advantage/#ch-04)。
