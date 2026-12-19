@@ -17,6 +17,7 @@ const notes = defineCollection({
     location: z.string().optional(),
     category: z.enum(categories).optional(),
     series: z.string().optional(),
+    tocDepth: z.number().int().min(2).max(3).optional(),
     draft: z.boolean().optional().default(false),
   }),
 });

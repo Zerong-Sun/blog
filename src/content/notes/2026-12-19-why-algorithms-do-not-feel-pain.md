@@ -61,4 +61,4 @@ series: "我的立场与个人观点"
 
 我目前的哲学判断仍然是：作为算法和数值运算系统的 AI 没有第一人称体验。证明的边界也要同时写下。规则本身不是体验者；运行规则的装置是否可能有体验，取决于物理载体；在载体问题没有证完之前，政治上至少可以确定，任务授权不会自行产生政治权利。
 
-相关阅读：[我的七项哲学立场](/notes/2026-12-19-my-seven-philosophical-positions/)、[论文还必须证明什么](/notes/2026-12-19-what-the-papers-still-must-prove/)、[算法、疼痛与体验的归属](/notes/2026-12-19-agi-04-algorithms-pain-and-experience/)。
+相关阅读：[我的七项哲学立场](/notes/2026-12-19-my-seven-philosophical-positions/)、[论文还必须证明什么](/notes/2026-12-19-what-the-papers-still-must-prove/)、[算法、疼痛与体验的归属](/notes/2026-12-19-after-losing-cognitive-advantage/#ch-04)。
