@@ -4,7 +4,7 @@ titleEn: "Nepal: Kathmandu and the MBC Trail"
 date: "2025-05-23"
 tags:
   - "trips"
-image: "/images/covers/2025-05-23-nepal-kathmandu-mbc.jpg"
+image: "/images/nepal/own-fishtail-peak-stone-trail.jpg"
 category: "trips"
 ---
 # MBC 2024.9.28-10.9

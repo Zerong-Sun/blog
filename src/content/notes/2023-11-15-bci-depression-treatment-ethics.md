@@ -8,6 +8,7 @@ tags:
 description: "围绕瑞金医院难治性抑郁症脑机接口试验，讨论治疗与增强、自主控制与知情同意等伦理议题。"
 descriptionEn: "Ethical issues around Ruijin Hospital's BCI trial for treatment-resistant depression—therapy vs. enhancement, agency, and informed consent."
 image: "/images/covers/2023-11-15-bci-depression-treatment-ethics.jpg"
+category: "essay"
 ---
 
 **汇报时间：** 2023.11.15  

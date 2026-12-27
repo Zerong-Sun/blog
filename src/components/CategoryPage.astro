@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import NoteCard from '../components/NoteCard.astro';
-import AcademicCategoryPage from './AcademicCategoryPage.astro';
-import { getNotesByCategory } from '../lib/notes';
+import NotesBrowser from '../components/NotesBrowser.astro';
+import { getAllNotes, getNotesByCategory } from '../lib/notes';
 import { t, isCategoryKey, type Locale } from '../lib/locale';
 import type { Note } from '../lib/notes';
 
@@ -18,38 +17,57 @@ if (!isCategoryKey(category)) {
   throw new Error(`Invalid category: ${category}`);
 }
 
-const isAcademic = category === 'academic';
+// 随笔、菜谱（cooking）与学术共用「随笔」页面：页面顶部的便签分类可在
+// 全部 / 随笔 / 菜谱 / 学术 之间切换。菜谱与学术原有的分类页地址保持可用。
+const isEssayHub = category === 'essay' || category === 'cooking' || category === 'academic';
 const ui = t(locale);
-const catUi = ui.categories[category];
+const zh = locale === 'zh';
 
 let notes: Note[] = [];
-if (!isAcademic) {
+if (isEssayHub) {
+  const hub = new Set(['essay', 'cooking', 'academic']);
+  notes = (await getAllNotes()).filter((n) => n.data.category && hub.has(n.data.category));
+} else {
   notes = await getNotesByCategory(category);
 }
-const variants = ['wood', 'sign', 'paper'] as const;
+
+const hubUi = ui.categories.essay;
+const initialCategory = category === 'cooking' || category === 'academic' ? category : 'all';
+const pageTitle =
+  category === 'cooking' || category === 'academic'
+    ? `${hubUi.label} · ${ui.categories[category].label}`
+    : isEssayHub
+      ? hubUi.label
+      : ui.categories[category].label;
+const heading = isEssayHub ? hubUi.label : ui.categories[category].label;
+const eyebrow = isEssayHub
+  ? zh
+    ? '日常记录、随想与短笔记，菜谱与学术也收在这里。'
+    : 'Daily notes, reflections, and short writing, with recipes and academic notes kept here too.'
+  : ui.categories[category].description;
 ---
 
-{
-  isAcademic ? (
-    <AcademicCategoryPage category={category} locale={locale} />
-  ) : (
-    <BaseLayout title={catUi.label} description={catUi.description} locale={locale}>
-      <PageHeader title={catUi.label} eyebrow={catUi.description} underline="mustard" />
+<BaseLayout title={pageTitle} description={eyebrow} locale={locale}>
+  <PageHeader title={heading} eyebrow={eyebrow} underline="mustard" />
 
-      <section class="container-page pb-16">
-        <p class="meta-text mb-6">{notes.length} {ui.notes.count}</p>
-        {
-          notes.length === 0 ? (
-            <p class="text-ink-muted">{locale === 'zh' ? '暂无文章' : 'No posts yet.'}</p>
-          ) : (
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
-              {notes.map((note, i) => (
-                <NoteCard note={note} variant={variants[i % 3]} locale={locale} />
-              ))}
-            </div>
-          )
-        }
-      </section>
-    </BaseLayout>
-  )
-}
+  <section class="container-page pb-16">
+    {
+      notes.length === 0 ? (
+        <p class="text-ink-muted">{zh ? '暂无文章' : 'No posts yet.'}</p>
+      ) : isEssayHub ? (
+        <NotesBrowser
+          notes={notes}
+          locale={locale}
+          id="essay-hub-browser"
+          categoryTabs
+          initialCategory={initialCategory}
+        />
+      ) : (
+        <>
+          <p class="meta-text mb-6">{notes.length} {ui.notes.count}</p>
+          <NotesBrowser notes={notes} locale={locale} id={`category-${category}-browser`} />
+        </>
+      )
+    }
+  </section>
+</BaseLayout>

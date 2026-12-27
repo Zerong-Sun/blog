@@ -2,8 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import CategoryBadge from './CategoryBadge.astro';
 import DatePlate from './DatePlate.astro';
-import { formatDate, readingTime, localizedNote } from '../lib/notes';
-import type { Locale } from '../lib/locale';
+import { formatDate, localizedNote, getNoteStats } from '../lib/notes';
+import { t, type Locale } from '../lib/locale';
 
 interface Props {
   note: CollectionEntry<'notes'>;
@@ -11,84 +11,110 @@ interface Props {
   featured?: boolean;
   body?: string;
   locale?: Locale;
+  /** Homepage series grouping: total posts sharing this note's series (incl. itself). */
+  seriesCount?: number;
 }
 
-const { note, variant = 'wood', featured = false, body = '', locale = 'zh' } = Astro.props;
-const mins = readingTime(body || note.data.description || note.data.title);
+const { note, variant = 'wood', featured = false, locale = 'zh', seriesCount = 0 } = Astro.props;
+const ui = t(locale);
+const stats = await getNoteStats();
+const stat = stats.get(note.slug);
+const mins = stat?.minutes ?? 1;
+const collectionCount = stat?.collectionCount ?? 0;
+const isCollection = collectionCount > 0;
+const isSeriesGroup = !isCollection && seriesCount > 1;
+const seriesName = note.data.series ?? '';
 const dateStr = formatDate(note.data.date, locale);
 const data = localizedNote(note, locale);
-
-const variantClass =
-  variant === 'sign'
-    ? 'card-irregular card-irregular--sign'
-    : variant === 'paper'
-      ? 'card-irregular card-irregular--paper'
-      : 'card-irregular card-irregular--wood';
 
 const noteHref = locale === 'en' ? `/en/notes/${note.slug}/` : `/notes/${note.slug}/`;
 ---
 
-<article
-  class:list={[variantClass, 'overflow-hidden flex flex-col', featured && 'min-h-[280px]']}
-  data-assemble
->
-  <a href={noteHref} class="flex flex-col flex-1 p-4 md:p-5 group min-h-0">
-    <div class="flex items-start justify-between gap-2 mb-3 shrink-0">
+<div class:list={['note-card-shell', `note-card-shell--${variant}`, (isCollection || isSeriesGroup) && 'note-card-shell--collection']}>
+  <article
+    class:list={['note-card', 'card-irregular', `card-irregular--${variant}`, 'flex flex-col']}
+    data-assemble
+    data-collection={isCollection || isSeriesGroup ? '' : undefined}
+  >
+    <a href={noteHref} class="note-card__link flex flex-col flex-1 p-4 md:p-5 group min-h-0">
+      <div class="flex items-start justify-between gap-2 mb-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+          {
+            note.data.category ? (
+              <CategoryBadge category={note.data.category} locale={locale} static />
+            ) : (
+              note.data.tags[0] && <CategoryBadge tag={note.data.tags[0]} locale={locale} static />
+            )
+          }
+          {
+            isCollection && (
+              <span class="collection-badge">
+                <span class="collection-badge__stack" aria-hidden="true" />
+                {ui.notes.collection} · {collectionCount} {ui.notes.collectionUnit}
+              </span>
+            )
+          }
+          {
+            isSeriesGroup && (
+              <span class="collection-badge">
+                <span class="collection-badge__stack" aria-hidden="true" />
+                {ui.notes.seriesLabel} · {seriesName} · {seriesCount} {ui.notes.collectionUnit}
+              </span>
+            )
+          }
+        </div>
+        <span class="staple-mark shrink-0" aria-hidden="true" />
+      </div>
+
       {
-        note.data.category ? (
-          <CategoryBadge category={note.data.category} locale={locale} static />
-        ) : (
-          note.data.tags[0] && <CategoryBadge tag={note.data.tags[0]} locale={locale} static />
+        note.data.image && (
+          <div class="note-card__cover mb-3 overflow-hidden border-2 border-ink/80 rounded-small bg-board shrink-0">
+            <img
+              src={note.data.image}
+              alt=""
+              width="1200"
+              height="800"
+              class="w-full aspect-[3/2] object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         )
       }
-      <span class="staple-mark shrink-0" aria-hidden="true" />
-    </div>
 
-    {
-      note.data.image && (
-        <div class="mb-3 overflow-hidden border-2 border-ink/80 rounded-small bg-board shrink-0">
-          <img
-            src={note.data.image}
-            alt=""
+      <h3
+        class:list={[
+          'note-card__title font-display font-semibold mb-2 group-hover:hand-underline line-clamp-2 shrink-0',
+          featured ? 'text-xl md:text-2xl' : 'text-lg',
+          variant === 'sign' && 'text-white',
+        ]}
+      >
+        {data.title}
+      </h3>
+
+      {
+        data.description && (
+          <p
             class:list={[
-              'w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]',
-              featured ? 'aspect-[3/2]' : 'aspect-[4/3]',
+              'note-card__excerpt text-sm leading-relaxed line-clamp-3',
+              variant === 'sign' ? 'text-white/95' : 'note-card__excerpt--muted',
             ]}
-            loading="lazy"
-          />
-        </div>
-      )
-    }
+          >
+            {data.description}
+          </p>
+        )
+      }
 
-    <h3
-      class:list={[
-        'font-display font-semibold leading-snug mb-2 group-hover:hand-underline line-clamp-2 shrink-0',
-        featured ? 'text-xl md:text-2xl' : 'text-lg',
-        variant === 'sign' && 'text-white',
-      ]}
-    >
-      {data.title}
-    </h3>
+      <DatePlate
+        date={dateStr}
+        location={note.data.location}
+        readingMinutes={mins}
+        readingLabel={isCollection ? ui.notes.collectionReading : undefined}
+        locale={locale}
+        class="note-card__meta mt-4 shrink-0"
+        onSign={variant === 'sign'}
+      />
+    </a>
+  </article>
+</div>
 
-    {
-      data.description && (
-        <p
-          class:list={[
-            'text-sm leading-relaxed mb-4 flex-1 line-clamp-3 min-h-0',
-            variant === 'sign' ? 'text-white/85' : 'text-ink-muted',
-          ]}
-        >
-          {data.description}
-        </p>
-      )
-    }
-
-    <DatePlate
-      date={dateStr}
-      location={note.data.location}
-      readingMinutes={mins}
-      locale={locale}
-      class="mt-auto shrink-0"
-    />
-  </a>
-</article>

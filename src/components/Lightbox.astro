@@ -1,0 +1,231 @@
+---
+import type { Locale } from '../lib/locale';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === 'zh';
+const L = {
+  label: zh ? '查看大图' : 'Image viewer',
+  close: zh ? '关闭' : 'Close',
+  prev: zh ? '上一张' : 'Previous',
+  next: zh ? '下一张' : 'Next',
+};
+---
+
+<div class="lightbox" data-lightbox-root hidden role="dialog" aria-modal="true" aria-label={L.label}>
+  <div class="lightbox__backdrop" data-lightbox-close></div>
+  <div class="lightbox__frame">
+    <span class="photo-frame__tape lightbox__tape" aria-hidden="true" />
+    <span class="photo-frame__bolt photo-frame__bolt--tl" aria-hidden="true" />
+    <span class="photo-frame__bolt photo-frame__bolt--tr" aria-hidden="true" />
+    <span class="photo-frame__bolt photo-frame__bolt--bl" aria-hidden="true" />
+    <span class="photo-frame__bolt photo-frame__bolt--br" aria-hidden="true" />
+    <img class="lightbox__img" data-lightbox-img alt="" />
+    <div class="lightbox__caption">
+      <span data-lightbox-caption></span>
+      <span class="lightbox__count" data-lightbox-count></span>
+    </div>
+  </div>
+  <button type="button" class="lightbox__btn lightbox__close metal-plate" data-lightbox-close aria-label={L.close}>✕ {L.close}</button>
+  <button type="button" class="lightbox__btn lightbox__prev" data-lightbox-prev aria-label={L.prev}>‹</button>
+  <button type="button" class="lightbox__btn lightbox__next" data-lightbox-next aria-label={L.next}>›</button>
+</div>
+
+<style is:global>
+  .lightbox[hidden] {
+    display: none;
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(32, 42, 32, 0.82);
+  }
+  .lightbox__frame {
+    position: relative;
+    max-width: min(1100px, 94vw);
+    background: var(--bg-paper, #f6f0e2);
+    border: 3px solid var(--ink);
+    padding: 14px 14px 10px;
+    box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.25);
+    transform: rotate(-0.4deg);
+  }
+  .lightbox__tape {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    z-index: 2;
+  }
+  .lightbox__img {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid rgba(32, 42, 32, 0.25);
+    background: #fff;
+  }
+  .lightbox__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 8px 4px 0;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--ink);
+  }
+  .lightbox__count {
+    color: var(--brick);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .lightbox__btn {
+    position: absolute;
+    z-index: 3;
+    cursor: pointer;
+  }
+  .lightbox__close {
+    top: 14px;
+    right: 14px;
+  }
+  .lightbox__prev,
+  .lightbox__next {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--ink);
+    background: var(--mustard, #e2c15a);
+    color: var(--ink);
+    font-size: 1.8rem;
+    line-height: 1;
+    border-radius: 4px;
+  }
+  .lightbox__prev {
+    left: 12px;
+  }
+  .lightbox__next {
+    right: 12px;
+  }
+  .lightbox__btn[hidden] {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .lightbox__prev,
+    .lightbox__next {
+      top: auto;
+      bottom: 14px;
+      transform: none;
+    }
+  }
+  img[data-lightbox],
+  .article-body img {
+    cursor: zoom-in;
+  }
+  body.lightbox-open {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  type Item = { src: string; caption: string };
+
+  function setupLightbox() {
+    const root = document.querySelector<HTMLElement>('[data-lightbox-root]');
+    if (!root || root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    const img = root.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+    const caption = root.querySelector<HTMLElement>('[data-lightbox-caption]')!;
+    const count = root.querySelector<HTMLElement>('[data-lightbox-count]')!;
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-lightbox-prev]')!;
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-lightbox-next]')!;
+    let items: Item[] = [];
+    let index = 0;
+    let lastFocus: HTMLElement | null = null;
+
+    const selector = 'img[data-lightbox], .article-body img';
+
+    const captionFor = (el: HTMLImageElement) => {
+      const explicit = el.dataset.lightboxCaption;
+      if (explicit) return explicit;
+      const fig = el.closest('figure');
+      const figcap = fig?.querySelector('figcaption')?.textContent?.trim();
+      return figcap || el.getAttribute('alt') || '';
+    };
+
+    const render = () => {
+      const it = items[index];
+      if (!it) return;
+      img.src = it.src;
+      img.alt = it.caption;
+      caption.textContent = it.caption;
+      count.textContent = items.length > 1 ? `${index + 1} / ${items.length}` : '';
+      prevBtn.hidden = items.length < 2;
+      nextBtn.hidden = items.length < 2;
+    };
+
+    const open = (target: HTMLImageElement) => {
+      const scope: ParentNode = target.closest('[data-photo-strip]') || target.closest('.article-body') || document;
+      const imgs = Array.from(scope.querySelectorAll<HTMLImageElement>(selector)).filter(
+        (el) => !el.closest('a') || el.closest('[data-photo-strip]'),
+      );
+      items = imgs.map((el) => ({ src: el.currentSrc || el.src, caption: captionFor(el) }));
+      index = Math.max(0, imgs.indexOf(target));
+      lastFocus = document.activeElement as HTMLElement | null;
+      render();
+      root.hidden = false;
+      document.body.classList.add('lightbox-open');
+      root.querySelector<HTMLButtonElement>('.lightbox__close')?.focus();
+    };
+
+    const close = () => {
+      root.hidden = true;
+      document.body.classList.remove('lightbox-open');
+      img.removeAttribute('src');
+      lastFocus?.focus?.();
+    };
+
+    const step = (d: number) => {
+      if (items.length < 2) return;
+      index = (index + d + items.length) % items.length;
+      render();
+    };
+
+    document.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement | null;
+      if (!t) return;
+      if (!root.hidden) {
+        if (t.closest('[data-lightbox-close]')) return close();
+        if (t.closest('[data-lightbox-prev]')) return step(-1);
+        if (t.closest('[data-lightbox-next]')) return step(1);
+        return;
+      }
+      const target = t.closest<HTMLImageElement>(selector);
+      if (!target) return;
+      if (target.closest('a') && !target.closest('[data-photo-strip]')) return;
+      e.preventDefault();
+      open(target);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (root.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+  }
+  setupLightbox();
+  document.addEventListener('astro:page-load', setupLightbox);
+</script>

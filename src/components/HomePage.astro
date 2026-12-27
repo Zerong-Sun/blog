@@ -5,6 +5,9 @@ import NoteCard from '../components/NoteCard.astro';
 import CategoryGrid from '../components/CategoryGrid.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import NowBoard from '../components/NowBoard.astro';
+import HomeLinks from '../components/HomeLinks.astro';
+import HomeClosingBanner from '../components/HomeClosingBanner.astro';
+import type { Note } from '../lib/notes';
 import { getAllNotes } from '../lib/notes';
 import { t, localePath, type Locale } from '../lib/locale';
 
@@ -16,10 +19,31 @@ const locale: Locale = Astro.props.locale ?? 'zh';
 const ui = t(locale);
 
 const notes = await getAllNotes();
-const recent = notes.slice(0, 5);
-const featured = recent[0];
-const side = recent.slice(1, 3);
-const rest = recent.slice(3);
+// Collapse posts that share a series into one card (the series index when there is
+// one, otherwise the newest post), so one series cannot fill the whole homepage.
+const seriesSizes = new Map<string, number>();
+for (const n of notes) {
+  const s = n.data.series;
+  if (s) seriesSizes.set(s, (seriesSizes.get(s) ?? 0) + 1);
+}
+const isSeriesIndex = (n: Note) => {
+  const s = n.data.series;
+  return !!s && notes.some((o) => o.slug !== n.slug && o.slug.startsWith(n.slug + '-') && o.data.series === s);
+};
+const seenSeries = new Set<string>();
+const grouped: { note: Note; seriesCount: number }[] = [];
+for (const n of notes) {
+  const s = n.data.series;
+  if (s && (seriesSizes.get(s) ?? 0) > 1) {
+    if (seenSeries.has(s)) continue;
+    seenSeries.add(s);
+    const index = notes.find((o) => o.data.series === s && isSeriesIndex(o));
+    grouped.push({ note: index ?? n, seriesCount: seriesSizes.get(s) ?? 1 });
+  } else {
+    grouped.push({ note: n, seriesCount: 0 });
+  }
+}
+const recent = grouped.slice(0, 5);
 const variants = ['wood', 'sign', 'paper'] as const;
 ---
 
@@ -38,25 +62,18 @@ const variants = ['wood', 'sign', 'paper'] as const;
     </div>
 
     {
-      featured && (
-        <div class="grid lg:grid-cols-3 gap-4 mb-4">
-          <div class="lg:col-span-2">
-            <NoteCard note={featured} variant="wood" featured locale={locale} />
-          </div>
-          <div class="flex flex-col gap-4">
-            {side.map((note, i) => (
-              <NoteCard note={note} variant={variants[(i + 1) % 3]} locale={locale} />
-            ))}
-          </div>
-        </div>
-      )
-    }
-
-    {
-      rest.length > 0 && (
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
-          {rest.map((note, i) => (
-            <NoteCard note={note} variant={variants[i % 3]} locale={locale} />
+      recent.length > 0 && (
+        <div class="masonry" data-masonry>
+          {recent.map(({ note, seriesCount }, i) => (
+            <div class:list={['masonry__item', i === 0 && 'masonry__item--featured']}>
+              <NoteCard
+                note={note}
+                seriesCount={seriesCount}
+                variant={i === 0 ? 'wood' : variants[i % 3]}
+                featured={i === 0}
+                locale={locale}
+              />
+            </div>
           ))}
         </div>
       )
@@ -66,4 +83,6 @@ const variants = ['wood', 'sign', 'paper'] as const;
   <CategoryGrid locale={locale} />
   <PhotoStrip locale={locale} />
   <NowBoard locale={locale} />
+  <HomeLinks locale={locale} />
+  <HomeClosingBanner locale={locale} />
 </BaseLayout>

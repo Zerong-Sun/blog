@@ -1,6 +1,7 @@
 ---
 import RoadSignButton from './RoadSignButton.astro';
 import { site } from '../../site.config';
+import QuoteBoard from './QuoteBoard.astro';
 import { t, localePath, type Locale } from '../lib/locale';
 
 interface Props {
@@ -9,14 +10,15 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = t(locale);
+const greetingLines: readonly string[] = ui.hero.greetingLines;
 const hero = {
   location: locale === 'zh' ? site.hero.locationZh : site.hero.location,
   date: site.hero.date,
 };
 ---
 
-<section class="container-page section-pad">
-  <div class="grid gap-8 lg:grid-cols-[7fr_5fr] items-center">
+<section class="container-page section-pad hero-section">
+  <div class="grid gap-8 lg:gap-10 lg:grid-cols-[7fr_5fr] items-start hero-grid">
     <div class="order-2 lg:order-1" data-assemble>
       <div class="photo-frame max-w-xl mx-auto lg:mx-0 relative">
         <span class="photo-frame__tape" aria-hidden="true" />
@@ -24,9 +26,9 @@ const hero = {
         <span class="photo-frame__bolt photo-frame__bolt--tr" aria-hidden="true" />
         <span class="photo-frame__bolt photo-frame__bolt--bl" aria-hidden="true" />
         <span class="photo-frame__bolt photo-frame__bolt--br" aria-hidden="true" />
-        <img src={site.hero.photo} alt="" width="800" height="600" />
+        <img src={site.hero.photo} alt={locale === 'zh' ? site.hero.altZh : site.hero.alt} width="1600" height="1200" decoding="async" fetchpriority="high" />
         <div class="absolute bottom-8 left-4 flex flex-wrap gap-2 z-10" data-assemble data-effect="stick" data-delay="2">
-          <span class="metal-plate">{site.hero.date}</span>
+          {site.hero.date && <span class="metal-plate">{site.hero.date}</span>}
           <span class="font-ui text-xs font-bold px-2 py-1 bg-brick text-white border border-ink rounded-small">
             ⌖ {hero.location}
           </span>
@@ -34,14 +36,20 @@ const hero = {
       </div>
     </div>
 
-    <div class="order-1 lg:order-2 space-y-5">
+    <div class="order-1 lg:order-2 space-y-4 hero-copy">
       <p class="heading-sub" data-assemble data-effect="stick" data-delay="1">{ui.hero.eyebrow}</p>
-      <h1 class="heading-hero" data-assemble data-delay="2">
-        <span class="hand-underline hand-underline--brick">{ui.hero.greeting}</span>
+      <h1 class="heading-hero hero-heading" data-assemble data-delay="2">
+        {greetingLines.map((line) => <span class="hero-heading__line">{line}</span>)}
       </h1>
-      <p class="text-lg md:text-xl text-ink-muted leading-relaxed max-w-md" data-assemble data-delay="3">
-        {ui.hero.body}
-      </p>
+      <div class="hero-intro card-irregular card-irregular--paper relative max-w-md px-5 py-4" data-assemble data-delay="3">
+        <span class="photo-frame__tape hero-intro__tape" aria-hidden="true" />
+        <p class="font-ui text-xs font-bold tracking-wider text-ink">{ui.about.homeLabel}</p>
+        <p class="font-ui text-[11px] text-ink-muted tracking-wide mt-0.5">{ui.about.tagline}</p>
+        <p class="text-[15px] leading-relaxed text-ink mt-2">{ui.about.homeIntro}</p>
+      </div>
+      <div class="max-w-md" data-assemble data-delay="4">
+        <QuoteBoard rotate locale={locale} />
+      </div>
       <div class="flex flex-wrap gap-3 pt-2" data-assemble data-delay="4">
         <RoadSignButton href={localePath(locale, '/notes/')} label={ui.hero.ctaNotes} variant="brick" />
         <RoadSignButton href={localePath(locale, '/about/')} label={ui.hero.ctaAbout} variant="teal" />
@@ -49,3 +57,37 @@ const hero = {
     </div>
   </div>
 </section>
+
+<style>
+  .hero-section {
+    padding-top: clamp(1.75rem, 3.5vw, 3rem);
+  }
+  .hero-heading {
+    font-size: clamp(1.75rem, 2.7vw, 2.4rem);
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+  .hero-heading__line {
+    display: block;
+  }
+  @media (max-width: 1023px) {
+    :global(html[lang='en']) .hero-heading__line {
+      text-wrap: balance;
+    }
+  }
+  /* No hand-drawn underline here: on a multi-line heading it crossed the glyphs,
+     and below the heading it collided with the intro card's tape. */
+  @media (min-width: 1024px) {
+    :global(html[lang='zh-CN']) .hero-heading__line {
+      white-space: nowrap;
+    }
+    /* English lines are longer; give the copy column half the row so the
+       three explicit lines stay intact instead of dropping "thoughts." */
+    :global(html[lang='en']) .hero-grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    }
+    :global(html[lang='en']) .hero-heading__line {
+      white-space: nowrap;
+    }
+  }
+</style>

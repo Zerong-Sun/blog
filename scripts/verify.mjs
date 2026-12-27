@@ -50,8 +50,8 @@ for (const file of noteFiles) {
   else categories.none++;
 }
 
-if (withImage !== 27) fail(`Expected 27 notes with image frontmatter, got ${withImage}`);
-else ok('All notes have image frontmatter');
+if (withImage < 27) fail(`Expected at least 27 notes with image frontmatter, got ${withImage}`);
+else ok(`${withImage} notes have image frontmatter`);
 
 if (brokenFm === 0) ok('No broken tag/image frontmatter');
 

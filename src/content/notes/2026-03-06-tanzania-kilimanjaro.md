@@ -8,7 +8,7 @@ tags:
   - "乞力马扎罗"
 description: "登顶乞力马扎罗 Uhuru peak 前后，记住的却是旱季瘦牛、长腿鸡、殖民带来的瘤牛与家鸦，以及山脚下的咖啡园。"
 descriptionEn: "Around summiting Kilimanjaro's Uhuru Peak, what stayed were the thin dry-season cattle, long-legged chickens, colonial zebu and house crows, and the coffee farms at the mountain's foot."
-image: "/images/covers/2026-03-06-tanzania-kilimanjaro.jpg"
+image: "/images/tanzania/own-14-cattle-grazing-by-roadside.jpg"
 category: "trips"
 ---
 
@@ -42,6 +42,14 @@ Jambo！
 
 非洲屋脊乞力马扎罗 5895m 的 Uhuru peak，我登顶了。嗯。
 
+![雨林](/assets/kili/IMG_4852.jpg)
+
+![Shira 2 Camp，海拔 3850 米](/assets/kili/IMG_4855.jpg)
+
+![雪线以上，云在脚下](/assets/kili/IMG_4674.jpg)
+
+![Uhuru Peak](/assets/kili/IMG_4643.jpg)
+
 Hakuna matata!
 
 
@@ -49,4 +57,4 @@ Hakuna matata!
 
 
 
-因为想尝试戒断手机的生活，什么照片都没拍，事实证明除了没照片，没有手机的生活是很幸福的。
+因为想尝试戒断手机的生活，路上没怎么拍。这几张是留下的。没有手机的日子，本身还是很幸福的。

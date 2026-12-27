@@ -8,6 +8,7 @@ tags:
 description: "2023 年致朱清时院士的课程讲座邀请信，探讨量子力学与意识的关系。"
 descriptionEn: "A 2023 course lecture invitation to Academician Zhu Qingshi, exploring the relationship between quantum mechanics and consciousness."
 image: "/images/covers/2023-10-27-invitation-letter-zhu-qingshi-quantum-consciousness.jpg"
+category: "essay"
 ---
 
 **发信人：** 孙泽荣，南方科技大学 2022 级本科生  

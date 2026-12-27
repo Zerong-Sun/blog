@@ -92,10 +92,67 @@ export async function getAdjacentNotes(
   };
 }
 
+/** Remove Markdown / HTML syntax so only readable text is counted. */
+export function plainText(md: string): string {
+  return md
+    .replace(/^---\n[\s\S]*?\n---\n/, ' ')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/~~~[\s\S]*?~~~/g, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+[.)])\s+/gm, ' ')
+    .replace(/[*_~|]/g, ' ')
+    .replace(/&[a-z]+;|&#\d+;/gi, ' ');
+}
+
+const CJK = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]/g;
+
+/**
+ * Reading time in minutes: CJK characters at ~400/min plus Latin/number words at ~220/min.
+ * Cards previously passed only the short description, so every card showed 1 minute.
+ */
 export function readingTime(body: string | undefined): number {
   if (!body) return 1;
-  const chars = body.replace(/\s/g, '').length;
-  return Math.max(1, Math.ceil(chars / 400));
+  const text = plainText(body);
+  const cjk = (text.match(CJK) ?? []).length;
+  const words = (text.replace(CJK, ' ').match(/[A-Za-z0-9][A-Za-z0-9'’.,-]*/g) ?? []).length;
+  return Math.max(1, Math.ceil(cjk / 400 + words / 220));
+}
+
+export interface NoteStat {
+  minutes: number;
+  /** Number of posts in the collection when this note is a collection index, else 0. */
+  collectionCount: number;
+}
+
+let statsPromise: Promise<Map<string, NoteStat>> | undefined;
+
+/**
+ * A collection index is a note whose slug is the prefix of sibling notes in the same
+ * series (e.g. 2026-12-20-agiwithsociety -> 2026-12-20-agiwithsociety-01).
+ * Its reading time is the total across the index page and every post in the collection.
+ */
+export function getNoteStats(): Promise<Map<string, NoteStat>> {
+  statsPromise ??= (async () => {
+    const notes = await getAllNotes();
+    const map = new Map<string, NoteStat>();
+    for (const note of notes) {
+      const series = note.data.series;
+      const children = series
+        ? notes.filter((n) => n.slug !== note.slug && n.slug.startsWith(note.slug + '-') && n.data.series === series)
+        : [];
+      const minutes =
+        children.length > 0
+          ? readingTime(note.body) + children.reduce((sum, c) => sum + readingTime(c.body), 0)
+          : readingTime(note.body);
+      map.set(note.slug, { minutes, collectionCount: children.length });
+    }
+    return map;
+  })();
+  return statsPromise;
 }
 
 export function formatDate(date: Date, locale: 'zh' | 'en' = 'zh'): string {

@@ -11,26 +11,32 @@ const { locale } = Astro.props;
 const ui = t(locale);
 const pathname = Astro.url.pathname;
 
+// 菜谱（cooking）与学术（academic）已从顶部菜单移入「随笔」，其原有分类页地址仍然有效。
+// 颜色固定写在每一项上，移除标签后其余标签的配色保持不变。
 const navItems = [
-  { key: 'home', href: localePath(locale, '/') },
-  { key: 'trips', href: localePath(locale, '/notes/category/trips/') },
-  { key: 'cooking', href: localePath(locale, '/notes/category/cooking/') },
-  { key: 'essay', href: localePath(locale, '/notes/category/essay/') },
-  { key: 'academic', href: localePath(locale, '/notes/category/academic/') },
-  { key: 'about', href: localePath(locale, '/about/') },
+  { key: 'home', href: localePath(locale, '/'), color: 'brick' },
+  { key: 'trips', href: localePath(locale, '/notes/category/trips/'), color: 'sky' },
+  { key: 'essay', href: localePath(locale, '/notes/category/essay/'), color: 'mustard' },
+  { key: 'projects', href: localePath(locale, '/projects/'), color: 'teal' },
+  { key: 'friends', href: localePath(locale, '/friends/'), color: 'coral' },
+  { key: 'about', href: localePath(locale, '/about/'), color: 'brick' },
 ] as const;
+
+// 「随笔」同时收纳菜谱与学术，访问这两个分类页时「随笔」标签保持选中。
+const essayFamily = ['essay', 'cooking', 'academic'].map((c) => localePath(locale, '/notes/category/' + c + '/'));
 
 function isActive(href: string) {
   if (href.endsWith('/') && (href === localePath(locale, '/') || href === '/en/')) {
     return pathname === href || pathname === href.replace(/\/$/, '');
   }
+  if (href === localePath(locale, '/notes/category/essay/')) {
+    return essayFamily.some((p) => pathname === p || pathname.startsWith(p));
+  }
   return pathname === href || pathname.startsWith(href);
 }
 
-const colorCycle = ['brick', 'sky', 'moss', 'mustard', 'lilac', 'teal', 'coral'];
 
-// 切换按钮:链接到"工作"站点(blue-engraving, 部署在 /work/)
-const workSiteHref = '/work/';
+// 「工作」站点的导航入口暂时隐藏，恢复时把对应链接加回即可。
 ---
 
 <header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-sm border-b-2 border-ink/10">
@@ -44,42 +50,28 @@ const workSiteHref = '/work/';
       </span>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-1 flex-wrap justify-end" aria-label={ui.lang.navLabel}>
+    <nav class="site-nav hidden lg:flex items-center flex-wrap justify-end" aria-label={ui.lang.navLabel}>
       {
-        navItems.map((item, i) => (
+        navItems.map((item) => (
           <a
             href={item.href}
             class:list={[
               'sign-nav-item',
-              `sign-nav-item--${colorCycle[i]}`,
+              `sign-nav-item--${item.color}`,
               isActive(item.href) && 'is-active',
             ]}
           >
-            <span class="sign-arrow" aria-hidden="true">▸</span>
-            {ui.nav[item.key]}
+            <span class="sign-nav-item__dot sign-nav-item__dot--l" aria-hidden="true"></span>
+            <span class="sign-nav-item__label">{ui.nav[item.key]}</span>
+            <span class="sign-nav-item__dot sign-nav-item__dot--r" aria-hidden="true"></span>
             <span class="nav-underline" aria-hidden="true" />
           </a>
         ))
       }
-      <a
-        href={workSiteHref}
-        class="sign-nav-item sign-nav-item--teal work-site-link"
-        title="Work site (Bigo)"
-      >
-        <span class="sign-arrow" aria-hidden="true">▸</span>
-        Work
-      </a>
       <LanguageSwitcher locale={locale} class="ml-2" />
     </nav>
 
     <div class="flex items-center gap-2 lg:hidden">
-      <a
-        href={workSiteHref}
-        class="sign-btn sign-btn--teal !py-2 !px-3 !text-sm"
-        title="Work site (Bigo)"
-      >
-        Work <span class="btn-arrow" aria-hidden="true">↗</span>
-      </a>
       <LanguageSwitcher locale={locale} />
       <button
         type="button"
@@ -107,18 +99,19 @@ const workSiteHref = '/work/';
     </div>
     <nav class="flex flex-col gap-3 mt-4">
       {
-        navItems.map((item, i) => (
+        navItems.map((item) => (
           <a
             href={item.href}
             class:list={[
               'sign-nav-item w-full justify-center',
-              `sign-nav-item--${colorCycle[i]}`,
+              `sign-nav-item--${item.color}`,
               isActive(item.href) && 'is-active',
             ]}
             data-drawer-close
           >
-            <span class="sign-arrow" aria-hidden="true">▸</span>
-            {ui.nav[item.key]}
+            <span class="sign-nav-item__dot sign-nav-item__dot--l" aria-hidden="true"></span>
+            <span class="sign-nav-item__label">{ui.nav[item.key]}</span>
+            <span class="sign-nav-item__dot sign-nav-item__dot--r" aria-hidden="true"></span>
           </a>
         ))
       }

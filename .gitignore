@@ -14,3 +14,13 @@ work/node_modules/
 work/dist/
 work/.astro/
 work/.screenshots/
+
+# 本地素材库原图与编辑备份,不入库
+media-library/
+work/agi-collapse/
+work/blo16-replace-searched-images/
+work/footer-banner/
+work/france-photos/
+work/france-series-trips-photos/
+work/france-romance-display/
+work/*.before-*.md

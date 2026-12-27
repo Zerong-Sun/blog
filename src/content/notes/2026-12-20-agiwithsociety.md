@@ -26,6 +26,14 @@ tocDepth: 2
 
 ## 博客长文
 
+<details class="collection-fold">
+<summary class="collection-fold__summary">
+<span class="collection-fold__text collection-fold__text--closed"><span class="collection-fold__zh">展开 4 篇长文</span><span class="collection-fold__en">Show 4 long essays</span></span>
+<span class="collection-fold__text collection-fold__text--open"><span class="collection-fold__zh">收起 4 篇长文</span><span class="collection-fold__en">Hide 4 long essays</span></span>
+<span class="collection-fold__chevron" aria-hidden="true"></span>
+</summary>
+<div class="collection-fold__body">
+
 [甲　当人类不再拥有认知优势](/notes/2026-12-20-agiwithsociety-a/)
 
 [乙　当科学判断可以委托](/notes/2026-12-20-agiwithsociety-b/)
@@ -34,7 +42,18 @@ tocDepth: 2
 
 [丁　从生产能力解耦到人的发展](/notes/2026-12-20-agiwithsociety-d/)
 
+</div>
+</details>
+
 ## 独立短论
+
+<details class="collection-fold">
+<summary class="collection-fold__summary">
+<span class="collection-fold__text collection-fold__text--closed"><span class="collection-fold__zh">展开 45 篇独立短论</span><span class="collection-fold__en">Show 45 short essays</span></span>
+<span class="collection-fold__text collection-fold__text--open"><span class="collection-fold__zh">收起 45 篇独立短论</span><span class="collection-fold__en">Hide 45 short essays</span></span>
+<span class="collection-fold__chevron" aria-hidden="true"></span>
+</summary>
+<div class="collection-fold__body">
 
 [01　通用人工智能的社会收益与分配资格](/notes/2026-12-20-agiwithsociety-01/)
 
@@ -126,7 +145,18 @@ tocDepth: 2
 
 [45　人类退出劳动以后，谁还在承担代价](/notes/2026-12-20-agiwithsociety-45/)
 
+</div>
+</details>
+
 ## 专题随笔
+
+<details class="collection-fold">
+<summary class="collection-fold__summary">
+<span class="collection-fold__text collection-fold__text--closed"><span class="collection-fold__zh">展开 19 篇专题随笔</span><span class="collection-fold__en">Show 19 topical essays</span></span>
+<span class="collection-fold__text collection-fold__text--open"><span class="collection-fold__zh">收起 19 篇专题随笔</span><span class="collection-fold__en">Hide 19 topical essays</span></span>
+<span class="collection-fold__chevron" aria-hidden="true"></span>
+</summary>
+<div class="collection-fold__body">
 
 [T02　谁有资格提出下一个科学问题？](/notes/2026-12-20-agiwithsociety-t02/)
 
@@ -165,3 +195,6 @@ tocDepth: 2
 [T19　买得起今天的能力，明天还能用吗？](/notes/2026-12-20-agiwithsociety-t19/)
 
 [T20　大客户收回一单，小厂为什么也涨价？](/notes/2026-12-20-agiwithsociety-t20/)
+
+</div>
+</details>

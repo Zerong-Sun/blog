@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from './PageHeader.astro';
+import { friends } from '../lib/friends';
+import { t, type Locale } from '../lib/locale';
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? 'zh';
+const ui = t(locale);
+const tilts = ['-1.2deg', '0.9deg', '-0.6deg'];
+
+function hostOf(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
+function initialOf(name: string) {
+  return Array.from(name.trim())[0]?.toUpperCase() ?? '?';
+}
+---
+
+<BaseLayout title={ui.friends.title} description={ui.friends.description} locale={locale}>
+  <PageHeader
+    title={ui.friends.title}
+    eyebrow={`${friends.length} ${friends.length === 1 ? ui.friends.countOne : ui.friends.count} · ${ui.friends.description}`}
+    underline="mustard"
+  />
+
+  <section class="container-page pt-4 pb-16">
+    {
+      friends.length === 0 ? (
+        <p class="text-ink-muted">{ui.friends.empty}</p>
+      ) : (
+        <ul class="friends-grid grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {friends.map((friend, i) => (
+            <li class="flex" data-assemble data-delay={String((i % 3) + 1)}>
+              <a
+                href={friend.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="friend-card card-irregular card-irregular--paper relative flex w-full flex-col items-center px-6 pt-9 pb-6 text-center no-underline"
+                style={`--friend-tilt: ${tilts[i % tilts.length]};`}
+                aria-label={`${friend.name} · ${ui.friends.visit}`}
+              >
+                <span class="photo-frame__tape friend-tape" aria-hidden="true" />
+
+                <span class="friend-avatar-frame">
+                  <span class="friend-avatar-fallback font-display" aria-hidden="true">{initialOf(friend.name)}</span>
+                  {friend.avatar && (
+<img
+                    src={friend.avatar}
+                    alt={`${friend.name} avatar`}
+                    width="96"
+                    height="96"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    class="friend-avatar"
+                    data-friend-avatar
+                  />
+)}
+                </span>
+
+                <h2 class="friend-name mt-5 flex items-center justify-center gap-1.5 font-display text-xl font-semibold leading-snug text-ink">
+                  <span>{friend.name}</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="friend-ext shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  <span class="sr-only">({ui.friends.external})</span>
+                </h2>
+
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{friend.bio}</p>
+
+                <span class="friend-host meta-text mt-auto pt-4">{hostOf(friend.url)} <span aria-hidden="true">↗</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .friend-card {
+    transform: rotate(var(--friend-tilt, 0deg));
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .friend-card:hover,
+  .friend-card:focus-visible {
+    transform: rotate(0deg) translateY(-3px);
+  }
+  .friend-tape {
+    top: -8px;
+  }
+  .friend-avatar-frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    padding: 4px;
+    border: 2px solid var(--ink);
+    border-radius: 9999px;
+    background: #fffdf6;
+    box-shadow: 2px 3px 0 rgba(32, 42, 32, 0.14);
+    overflow: hidden;
+  }
+  .friend-avatar-fallback {
+    position: absolute;
+    inset: 4px;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    background: var(--sky, #428fcd);
+    color: #fff;
+    font-size: 2.25rem;
+    font-weight: 600;
+  }
+  .friend-avatar {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border-radius: 9999px;
+    object-fit: cover;
+    background: transparent;
+  }
+  .friend-avatar.is-broken {
+    visibility: hidden;
+  }
+  .friend-ext {
+    opacity: 0.55;
+    transition: opacity 0.2s ease;
+  }
+  .friend-card:hover .friend-ext {
+    opacity: 1;
+  }
+  .friend-card:hover .friend-name span:first-child {
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-underline-offset: 4px;
+  }
+  .friend-host {
+    letter-spacing: 0.04em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .friend-card,
+    .friend-card:hover {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function setupFriendAvatars() {
+    document.querySelectorAll<HTMLImageElement>('img[data-friend-avatar]').forEach((img) => {
+      const markBroken = () => img.classList.add('is-broken');
+      if (img.complete && img.naturalWidth === 0) markBroken();
+      img.addEventListener('error', markBroken, { once: true });
+    });
+  }
+  setupFriendAvatars();
+  document.addEventListener('astro:page-load', setupFriendAvatars);
+</script>

@@ -5,10 +5,13 @@ export const site = {
   defaultLocale: 'zh' as const,
 
   hero: {
-    photo: '/images/covers/2026-03-06-tanzania-kilimanjaro.jpg',
-    location: 'Kilimanjaro',
-    locationZh: '乞力马扎罗',
-    date: '2026.03',
+    photo: '/images/home/hero-western-sichuan-snow-peak-above-clouds.jpg',
+    location: 'Western Sichuan',
+    locationZh: '川西',
+    // EXIF DateTimeOriginal of the source photo: 2026-06-12.
+    date: '2026.06',
+    alt: 'Snow peaks rising above a sea of clouds in western Sichuan',
+    altZh: '川西云海上方的雪山',
   },
 
   categories: [
@@ -67,13 +70,15 @@ export const site = {
     learning: '从头设计蛋白的工作流',
   },
 
+  // Personal photos from media-library/, web-compressed into public/images/home/.
+  // date is filled only when the source photo carries an EXIF capture date.
   photos: [
-    { src: '/images/covers/2025-05-23-nepal-kathmandu-mbc.jpg', location: 'Nepal', locationZh: '尼泊尔', date: '2024.10', alt: 'MBC trail' },
-    { src: '/images/covers/2025-10-07-uzbekistan-tandir-kebab.jpg', location: 'Uzbekistan', locationZh: '乌兹别克斯坦', date: '2025.10', alt: 'Tandir kebab' },
-    { src: '/images/covers/2026-03-06-tanzania-kilimanjaro.jpg', location: 'Tanzania', locationZh: '坦桑尼亚', date: '2026.03', alt: 'Kilimanjaro' },
-    { src: '/images/covers/2026-01-10-sham-tseng-yue-kee-roast-goose.jpg', location: 'Hong Kong', locationZh: '香港', date: '2026.01', alt: 'Roast goose' },
-    { src: '/images/covers/2025-05-23-shantou-chi-chi-chi.jpg', location: 'Shantou', locationZh: '汕头', date: '2025.05', alt: 'Chi chi chi' },
-    { src: '/images/covers/2025-05-23-byd-cairo.jpg', location: 'Cairo', locationZh: '开罗', date: '2025.05', alt: 'BYD taxi' },
+    { src: '/images/home/strip-central-asia-snow-peak-steppe.jpg', location: 'Central Asia', locationZh: '中亚', date: '', alt: 'Snow peak above golden steppe', altZh: '雪山前的金黄草原' },
+    { src: '/images/home/strip-western-sichuan-alpine-lake.jpg', location: 'Danba, Western Sichuan', locationZh: '川西 · 丹巴', date: '2026.06.14', alt: 'Alpine lake below rocky slopes and larches', altZh: '高山湖泊、碎石坡与落叶松' },
+    { src: '/images/home/strip-nepal-fishtail-peak-stone-trail.jpg', location: 'Nepal', locationZh: '尼泊尔', date: '2024.10.06', alt: 'Fishtail peak above a stone trail', altZh: '石板路上望见鱼尾峰' },
+    { src: '/images/home/strip-central-asia-brick-portal-green-dome.jpg', location: 'Central Asia', locationZh: '中亚', date: '', alt: 'Brick portal with a green dome', altZh: '黄砖尖拱门与绿色穹顶' },
+    { src: '/images/home/strip-western-sichuan-jade-canyon-river.jpg', location: 'Western Sichuan', locationZh: '川西', date: '', alt: 'Jade-green river in a canyon', altZh: '峡谷里的碧绿河水' },
+    { src: '/images/home/strip-central-asia-spice-bins.jpg', location: 'Central Asia', locationZh: '中亚', date: '', alt: 'Bulk spice bins with Cyrillic labels', altZh: '贴着西里尔字母标签的散装香料格' },
   ],
 
   timeline: [

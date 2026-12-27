@@ -10,7 +10,7 @@ import {
   getAdjacentNotes,
   getRelatedNotes,
   formatDate,
-  readingTime,
+  getNoteStats,
   localizedNote,
 } from '../lib/notes';
 import { t, localePath, type Locale } from '../lib/locale';
@@ -29,7 +29,9 @@ const tocDepth = note.data.tocDepth ?? 3;
 const toc = headings.filter((h) => h.depth >= 2 && h.depth <= tocDepth);
 const { prev, next } = await getAdjacentNotes(note);
 const related = await getRelatedNotes(note);
-const mins = readingTime(note.body);
+const stat = (await getNoteStats()).get(note.slug);
+const mins = stat?.minutes ?? 1;
+const collectionCount = stat?.collectionCount ?? 0;
 const dateStr = formatDate(note.data.date, locale);
 ---
 
@@ -42,20 +44,30 @@ const dateStr = formatDate(note.data.date, locale);
   <article class="pb-16">
     <header class="container-page pt-10 pb-8 max-w-wide">
       <div class="max-w-article" data-assemble>
-        {
-          note.data.category ? (
-            <div class="mb-4"><CategoryBadge category={note.data.category} locale={locale} size="md" /></div>
-          ) : note.data.tags[0] ? (
-            <div class="mb-4"><CategoryBadge tag={note.data.tags[0]} locale={locale} size="md" /></div>
-          ) : null
-        }
+        <div class="mb-4 flex flex-wrap items-center gap-2">
+          {
+            note.data.category ? (
+              <CategoryBadge category={note.data.category} locale={locale} size="md" />
+            ) : note.data.tags[0] ? (
+              <CategoryBadge tag={note.data.tags[0]} locale={locale} size="md" />
+            ) : null
+          }
+          {
+            collectionCount > 0 && (
+              <span class="collection-badge">
+                <span class="collection-badge__stack" aria-hidden="true" />
+                {ui.notes.collection} · {collectionCount} {ui.notes.collectionUnit}
+              </span>
+            )
+          }
+        </div>
         <h1 class="heading-xl mb-4">{data.title}</h1>
         {
           data.description && (
             <p class="text-lg text-ink-muted leading-relaxed mb-5">{data.description}</p>
           )
         }
-        <DatePlate date={dateStr} location={note.data.location} readingMinutes={mins} locale={locale} />
+        <DatePlate date={dateStr} location={note.data.location} readingMinutes={mins} readingLabel={collectionCount > 0 ? ui.notes.collectionReading : undefined} locale={locale} />
       </div>
 
       {
@@ -73,7 +85,10 @@ const dateStr = formatDate(note.data.date, locale);
 
     <div class="container-page">
       <div class="grid lg:grid-cols-[minmax(170px,200px)_minmax(0,860px)_minmax(110px,130px)] gap-6 justify-center">
-        <ArticleToc items={toc} title={ui.notes.toc} variant="sidebar" />
+        {/* Always occupy the left grid column: the sidebar TOC renders nothing when a note has no headings. */}
+        <div class="hidden lg:block">
+          <ArticleToc items={toc} title={ui.notes.toc} variant="sidebar" />
+        </div>
 
         <div class="min-w-0">
           <ArticleToc items={toc} title={ui.notes.toc} variant="mobile" />

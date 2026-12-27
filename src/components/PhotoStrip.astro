@@ -25,28 +25,35 @@ const widths = ['w-56', 'w-72', 'w-64', 'w-80', 'w-60', 'w-72'];
     style="scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;"
   >
     {
-      site.photos.map((photo, i) => (
-        <figure
-          class:list={[
-            'relative shrink-0 border-[3px] border-forest bg-forest overflow-hidden group',
-            borders[i % borders.length],
-            widths[i % widths.length],
-          ]}
-          style="scroll-snap-align: start;"
-        >
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            class="h-44 md:h-52 w-full object-cover pointer-events-none"
-            draggable="false"
-            loading="lazy"
-          />
-          <figcaption class="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-250 bg-forest/90 text-paper px-3 py-2 font-ui text-xs flex justify-between gap-2">
-            <span>{locale === 'zh' && photo.locationZh ? photo.locationZh : photo.location}</span>
-            <span class="text-mustard">{photo.date}</span>
-          </figcaption>
-        </figure>
-      ))
+      site.photos.map((photo, i) => {
+        const place = locale === 'zh' && photo.locationZh ? photo.locationZh : photo.location;
+        const alt = locale === 'zh' && photo.altZh ? photo.altZh : photo.alt;
+        return (
+          <figure
+            class:list={[
+              'relative shrink-0 border-[3px] border-forest bg-forest overflow-hidden group',
+              borders[i % borders.length],
+              widths[i % widths.length],
+            ]}
+            style="scroll-snap-align: start;"
+          >
+            <img
+              src={photo.src}
+              alt={alt}
+              class="h-44 md:h-52 w-full object-cover cursor-zoom-in"
+              draggable="false"
+              loading="lazy"
+              decoding="async"
+              data-lightbox
+              data-lightbox-caption={[alt, place, photo.date].filter(Boolean).join(' · ')}
+            />
+            <figcaption class="photo-strip__caption absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-250 bg-forest/90 text-paper px-3 py-2 font-ui text-xs flex justify-between gap-2 pointer-events-none">
+              <span>{place}</span>
+              {photo.date && <span class="text-mustard">{photo.date}</span>}
+            </figcaption>
+          </figure>
+        );
+      })
     }
   </div>
 </section>
@@ -55,4 +62,11 @@ const widths = ['w-56', 'w-72', 'w-64', 'w-80', 'w-60', 'w-72'];
   [data-photo-strip].is-dragging { cursor: grabbing; }
   [data-photo-strip]::-webkit-scrollbar { height: 6px; }
   [data-photo-strip]::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+
+  /* Touch screens have no hover: keep the place/date caption visible. */
+  @media (hover: none), (max-width: 767px) {
+    .photo-strip__caption {
+      transform: translateY(0);
+    }
+  }
 </style>

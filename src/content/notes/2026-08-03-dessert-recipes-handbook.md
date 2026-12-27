@@ -10,7 +10,7 @@ tags:
   - "烹饪"
 description: "60款家庭低甜甜品手册：每条区分定义性原料（换掉就不再是同一种甜品）、低甜家庭配方与工艺终点，覆盖广东中式蒸煮、日韩、东南亚、印度南亚西亚、中东烘焙与欧洲美洲甜品，附按设备选择与优先推荐。"
 descriptionEn: "60 low-sugar home desserts, each distinguishing defining ingredients, home-scaled recipes, and process endpoints—covering Cantonese steaming, East Asia, Southeast Asia, South & West Asia, Middle Eastern baking, and Europe & the Americas, with an equipment guide and priority shortlist."
-image: "/images/covers/2026-08-03-dessert-recipes-handbook.jpg"
+image: "/images/cooking/own-pastry-shop-display-case.jpg"
 category: "cooking"
 ---
 
@@ -797,6 +797,8 @@ Shrikhand 的定义是充分沥水的酸奶甜品；传统 Kulfi 则依靠全脂
   - 浓缩咖啡220克，完全冷却
   - 无糖可可粉
 - **做法**：蛋黄和糖隔水搅打至71℃左右，离火继续打至浓稠冷却。马斯卡彭低速搅顺，分次加入蛋黄糊。手指饼在咖啡中每面快速蘸一下，分层铺放，冷藏至少8小时。
+
+![路上吃过的提拉米苏](/assets/tiramisu/IMG_5697.jpg)
 - **难点**：马斯卡彭过度搅打会油水分离；普通松软手指饼吸液速度不同，不能照搬硬质 Savoiardi 的浸泡时间。
 
 <h3 class="recipe-entry" id="recipe-46">46. 意大利 Panna Cotta 奶油奶冻</h3>

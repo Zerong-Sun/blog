@@ -5,6 +5,7 @@ date: "2025-12-13"
 tags:
   - "finalreport"
 image: "/images/covers/2025-12-13-weaponized-interdependence-en.jpg"
+category: "essay"
 ---
 ### Abstract
 

@@ -9,7 +9,7 @@ tags:
   - "烹饪"
 description: "60种世界风味的低盐家庭试做框架：香料搭配、烹调逻辑与500克食材参考配比，附通用火候、盐量换算与资料索引。"
 descriptionEn: "A low-salt home-cooking framework for 60 world cuisines: spice pairings, cooking logic, and 500g reference ratios, with heat guides, salt conversion, and a source index."
-image: "/images/covers/2026-07-30-world-spice-cooking-handbook.jpg"
+image: "/images/cooking/own-spice-bins-cyrillic-labels.jpg"
 category: "cooking"
 ---
 

@@ -125,9 +125,9 @@ const indexJson = JSON.stringify(index);
 
     <p id="academic-empty" class="hidden text-ink-muted">{ui.notes.noResults}</p>
 
-    <div id="academic-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+    <div id="academic-grid" class="masonry" data-masonry>
       {notes.map((note, i) => (
-        <div class="academic-item" data-slug={note.slug}>
+        <div class="academic-item masonry__item" data-slug={note.slug}>
           <NoteCard note={note} variant={variants[i % 3]} locale={locale} />
         </div>
       ))}
@@ -182,6 +182,7 @@ const indexJson = JSON.stringify(index);
       grid?.append(...visible);
       items.forEach((el) => el.classList.toggle('hidden', !visible.includes(el)));
       empty?.classList.toggle('hidden', visible.length > 0);
+      document.dispatchEvent(new CustomEvent('masonry:relayout'));
     }
 
     const search = document.getElementById('academic-search');

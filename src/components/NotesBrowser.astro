@@ -1,0 +1,459 @@
+---
+import NoteCard from './NoteCard.astro';
+import { localizedNote } from '../lib/notes';
+import { t, localePath, type Locale } from '../lib/locale';
+import type { Note } from '../lib/notes';
+
+interface Props {
+  notes: Note[];
+  locale: Locale;
+  /** Group cards under year headings (used by 全部笔记). */
+  groupByYear?: boolean;
+  id?: string;
+  /** Show 全部 / 随笔 / 菜谱 / 学术 tabs that filter cards by category (随笔 hub). */
+  categoryTabs?: boolean;
+  /** Category tab selected on first render. */
+  initialCategory?: 'all' | 'essay' | 'cooking' | 'academic';
+}
+
+const {
+  notes,
+  locale,
+  groupByYear = false,
+  id = 'notes-browser',
+  categoryTabs = false,
+  initialCategory = 'all',
+} = Astro.props;
+const ui = t(locale);
+
+function stripMarkdown(md: string): string {
+  return md
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[#*`>_~|]/g, ' ')
+    .replace(/^\s*[-+]\s+/gm, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const index = notes.map((note) => {
+  const data = localizedNote(note, locale);
+  return {
+    slug: note.slug,
+    title: data.title,
+    description: data.description ?? '',
+    tags: note.data.tags,
+    year: note.data.date.getFullYear(),
+    dateISO: note.data.date.toISOString().slice(0, 10),
+    series: note.data.series ?? '',
+    category: note.data.category ?? '',
+    text: stripMarkdown(note.body ?? ''),
+  };
+});
+
+const allTags = [...new Set(notes.flatMap((n) => n.data.tags))].sort((a, b) => a.localeCompare(b));
+const allYears = [...new Set(notes.map((n) => n.data.date.getFullYear()))].sort((a, b) => b - a);
+const allSeries = [...new Set(notes.map((n) => n.data.series).filter((s): s is string => !!s))].sort((a, b) =>
+  a.localeCompare(b),
+);
+const variants = ['wood', 'sign', 'paper'] as const;
+
+const byYear = new Map<number, Note[]>();
+if (groupByYear) {
+  for (const note of notes) {
+    const y = note.data.date.getFullYear();
+    if (!byYear.has(y)) byYear.set(y, []);
+    byYear.get(y)!.push(note);
+  }
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+const indexJson = JSON.stringify(index).replace(/</g, '\\u003c');
+
+type TabKey = 'all' | 'essay' | 'cooking' | 'academic';
+const countOf = (key: TabKey) =>
+  key === 'all' ? notes.length : notes.filter((n) => n.data.category === key).length;
+const essayHref = localePath(locale, '/notes/category/essay/');
+const tabs: { key: TabKey; label: string; href: string; count: number }[] = categoryTabs
+  ? [
+      { key: 'all', label: locale === 'zh' ? '全部' : 'All', href: essayHref, count: countOf('all') },
+      { key: 'essay', label: ui.categories.essay.label, href: essayHref + '?part=essay', count: countOf('essay') },
+      { key: 'cooking', label: ui.categories.cooking.label, href: localePath(locale, '/notes/category/cooking/'), count: countOf('cooking') },
+      { key: 'academic', label: ui.categories.academic.label, href: localePath(locale, '/notes/category/academic/'), count: countOf('academic') },
+    ]
+  : [];
+const hiddenByTab = (note: Note) =>
+  categoryTabs && initialCategory !== 'all' && note.data.category !== initialCategory;
+const sid = (name: string) => `${id}-${name}`;
+---
+
+<div
+  class="notes-browser"
+  id={id}
+  data-notes-browser
+  data-group-year={groupByYear ? '1' : '0'}
+  data-category-tabs={categoryTabs ? '1' : '0'}
+  data-initial-category={categoryTabs ? initialCategory : undefined}
+>
+  {
+    categoryTabs && (
+      <nav class="essay-tabs" aria-label={locale === 'zh' ? '随笔分类' : 'Essay sections'} data-assemble>
+        <span class="essay-tabs__caption font-ui text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+          {locale === 'zh' ? '分类' : 'Sections'}
+        </span>
+        {tabs.map((tab, i) => (
+          <a
+            href={tab.href}
+            class:list={['essay-tab', 'essay-tab--' + tab.key, i % 2 === 0 ? 'essay-tab--tilt-l' : 'essay-tab--tilt-r']}
+            data-essay-tab={tab.key}
+            aria-current={tab.key === initialCategory ? 'page' : undefined}
+          >
+            <span class="essay-tab__label">{tab.label}</span>
+            <span class="essay-tab__count">{tab.count}</span>
+          </a>
+        ))}
+      </nav>
+    )
+  }
+  <div class="mb-10 flex flex-col gap-4" data-assemble>
+    <div class="notes-browser__panel relative border-2 border-ink bg-board px-4 py-4 md:px-5 shadow-card">
+      <span class="photo-frame__tape notes-browser__tape" aria-hidden="true" />
+      <div class="flex flex-wrap items-center gap-3">
+        <label for={sid('search')} class="font-ui text-sm font-bold uppercase tracking-wider text-ink-muted shrink-0">
+          {ui.notes.search}
+        </label>
+        <input
+          id={sid('search')}
+          type="search"
+          data-nb-search
+          class="flex-1 min-w-[220px] px-3 py-2 border-2 border-ink/60 rounded-small bg-paper font-ui text-sm focus:outline-none focus:border-ink"
+          placeholder={ui.notes.searchPlaceholder}
+        />
+        <select
+          id={sid('sort')}
+          data-nb-sort
+          aria-label={ui.notes.sortBy}
+          class="px-3 py-2 border-2 border-ink/60 rounded-small bg-paper font-ui text-sm focus:outline-none focus:border-ink"
+        >
+          <option value="newest">{ui.notes.sortNewest}</option>
+          <option value="oldest">{ui.notes.sortOldest}</option>
+          <option value="title">{ui.notes.sortTitle}</option>
+        </select>
+        <select
+          id={sid('year')}
+          data-nb-year
+          aria-label={ui.notes.filterByDate}
+          class="px-3 py-2 border-2 border-ink/60 rounded-small bg-paper font-ui text-sm focus:outline-none focus:border-ink"
+        >
+          <option value="">{ui.notes.filterByDate}</option>
+          {allYears.map((y) => <option value={y}>{y}</option>)}
+        </select>
+        <button type="button" data-nb-reset class="sign-btn sign-btn--teal !py-2 !px-3 !text-sm">
+          {ui.notes.reset}
+        </button>
+      </div>
+
+      {
+        allTags.length > 0 && (
+          <div class="mt-3 flex flex-wrap items-center gap-2" data-filter="tags">
+            <span class="font-ui text-[11px] font-bold uppercase tracking-wider text-ink-muted mr-1">{ui.notes.filterByTag}</span>
+            {allTags.map((tag) => (
+              <button
+                type="button"
+                class="nb-chip font-ui text-xs font-semibold border-2 border-ink rounded-small px-2 py-0.5 bg-paper text-ink transition-colors"
+                data-tag={tag}
+                aria-pressed="false"
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        allSeries.length > 0 && (
+          <div class="mt-3 flex flex-wrap items-center gap-2" data-filter="series">
+            <span class="font-ui text-[11px] font-bold uppercase tracking-wider text-ink-muted mr-1">{ui.notes.filterBySeries}</span>
+            {allSeries.map((s) => (
+              <button
+                type="button"
+                class="nb-chip font-ui text-xs font-semibold border-2 border-ink rounded-small px-2 py-0.5 bg-paper text-ink transition-colors"
+                data-series={s}
+                aria-pressed="false"
+              >
+                {ui.notes.seriesLabel} · {s}
+              </button>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <p data-nb-empty class="hidden text-ink-muted">{ui.notes.noResults}</p>
+
+  {
+    groupByYear ? (
+      years.map((year) => (
+        <div class="mb-12" data-nb-year-group data-assemble>
+          <h2 class="font-display text-3xl font-semibold mb-4 hand-underline hand-underline--brick inline-block">{year}</h2>
+          <div class="masonry" data-masonry>
+            {byYear.get(year)!.map((note, i) => (
+              <div class:list={['nb-item', 'masonry__item', hiddenByTab(note) && 'hidden']} data-slug={note.slug}>
+                <NoteCard note={note} variant={variants[i % 3]} locale={locale} />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    ) : (
+      <div class="masonry" data-masonry>
+        {notes.map((note, i) => (
+          <div class:list={['nb-item', 'masonry__item', hiddenByTab(note) && 'hidden']} data-slug={note.slug}>
+            <NoteCard note={note} variant={variants[i % 3]} locale={locale} />
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  <script type="application/json" data-nb-index set:html={indexJson} />
+</div>
+
+<style>
+  .essay-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 0.85rem;
+    margin: 0.25rem 0 1.5rem;
+    padding: 0.35rem 0 0.2rem;
+  }
+  .essay-tabs__caption {
+    margin-right: 0.15rem;
+  }
+  .essay-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.42rem 0.9rem 0.38rem;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: var(--tab-bg, #f6efd9);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: 2px 3px 0 rgba(32, 42, 32, 0.14);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .essay-tab::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 34px;
+    height: 12px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(255, 252, 240, 0.72);
+    border-left: 1px dashed rgba(32, 42, 32, 0.18);
+    border-right: 1px dashed rgba(32, 42, 32, 0.18);
+  }
+  .essay-tab--tilt-l { transform: rotate(-1.1deg); }
+  .essay-tab--tilt-r { transform: rotate(0.9deg); }
+  .essay-tab:hover {
+    transform: rotate(0deg) translateY(-2px);
+    box-shadow: 3px 4px 0 rgba(32, 42, 32, 0.18);
+  }
+  .essay-tab:focus-visible {
+    outline: 3px solid var(--sky, #4f7f9f);
+    outline-offset: 2px;
+  }
+  .essay-tab--all { --tab-bg: #f3ead2; --tab-on: #e6d7ad; }
+  .essay-tab--essay { --tab-bg: #ece1ee; --tab-on: #d9c4dc; }
+  .essay-tab--cooking { --tab-bg: #e3e8d3; --tab-on: #c9d3ad; }
+  .essay-tab--academic { --tab-bg: #f2ddd8; --tab-on: #e4bcb4; }
+  .essay-tab[aria-current='page'] {
+    background: var(--tab-on, #e6d7ad);
+    transform: rotate(0deg);
+    box-shadow: inset 0 0 0 1px var(--ink), 2px 3px 0 rgba(32, 42, 32, 0.2);
+  }
+  .essay-tab[aria-current='page'] .essay-tab__label {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .essay-tab__count {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 480px) {
+    .essay-tabs { gap: 0.6rem 0.6rem; }
+    .essay-tab { padding: 0.38rem 0.7rem 0.34rem; font-size: 0.9rem; }
+  }
+
+  .notes-browser__panel {
+    background-image: radial-gradient(rgba(32, 42, 32, 0.06) 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+  .notes-browser__tape {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+  }
+</style>
+
+<script>
+  function setupNotesBrowsers() {
+    document.querySelectorAll<HTMLElement>('[data-notes-browser]').forEach((root) => {
+      if (root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+
+      type Entry = {
+        slug: string;
+        title: string;
+        description: string;
+        tags: string[];
+        year: number;
+        dateISO: string;
+        series: string;
+        category: string;
+        text: string;
+      };
+      const indexEl = root.querySelector<HTMLScriptElement>('[data-nb-index]');
+      const index: Entry[] = JSON.parse(indexEl?.textContent || '[]');
+      const bySlug = new Map(index.map((n) => [n.slug, n]));
+      const items = Array.from(root.querySelectorAll<HTMLElement>('.nb-item'));
+      const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-nb-year-group]'));
+      const empty = root.querySelector<HTMLElement>('[data-nb-empty]');
+      const search = root.querySelector<HTMLInputElement>('[data-nb-search]');
+      const sort = root.querySelector<HTMLSelectElement>('[data-nb-sort]');
+      const year = root.querySelector<HTMLSelectElement>('[data-nb-year]');
+      const reset = root.querySelector<HTMLButtonElement>('[data-nb-reset]');
+      const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('.nb-chip'));
+      const catTabs = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-essay-tab]'));
+
+      const state = { query: '', tags: new Set<string>(), series: new Set<string>(), year: '', sort: 'newest', category: 'all' };
+
+      // 随笔 hub: /notes/category/essay/?part=essay shows only 随笔; the cooking and
+      // academic category URLs preselect their own tab (set at build time).
+      if (root.dataset.categoryTabs === '1') {
+        state.category = root.dataset.initialCategory || 'all';
+        const part = new URLSearchParams(window.location.search).get('part');
+        if (state.category === 'all' && part === 'essay') state.category = 'essay';
+        const paintTabs = () => {
+          catTabs.forEach((tab) => {
+            if (tab.dataset.essayTab === state.category) tab.setAttribute('aria-current', 'page');
+            else tab.removeAttribute('aria-current');
+          });
+        };
+        paintTabs();
+      }
+
+      const dataOf = (el: HTMLElement) =>
+        bySlug.get(el.dataset.slug || '') ||
+        ({ slug: '', title: '', description: '', tags: [], year: 0, dateISO: '', series: '', category: '', text: '' } as Entry);
+
+      function matches(item: HTMLElement) {
+        const data = dataOf(item);
+        const q = state.query.trim().toLowerCase();
+        if (q) {
+          const hay = [data.title, data.description, data.tags.join(' '), data.series, data.text].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (state.tags.size > 0 && ![...state.tags].some((t) => data.tags.includes(t))) return false;
+        if (state.series.size > 0 && !state.series.has(data.series)) return false;
+        if (state.year && data.year !== Number(state.year)) return false;
+        if (state.category !== 'all' && data.category !== state.category) return false;
+        return true;
+      }
+
+      function compare(a: HTMLElement, b: HTMLElement) {
+        const da = dataOf(a);
+        const db = dataOf(b);
+        if (state.sort === 'title') return da.title.localeCompare(db.title);
+        const diff = new Date(da.dateISO || 0).getTime() - new Date(db.dateISO || 0).getTime();
+        return state.sort === 'oldest' ? diff : -diff;
+      }
+
+      function render() {
+        const visible = items.filter(matches);
+        items.forEach((el) => el.classList.toggle('hidden', !visible.includes(el)));
+        if (groups.length > 0) {
+          for (const g of groups) {
+            const grid = g.querySelector<HTMLElement>('.masonry');
+            const own = items.filter((el) => g.contains(el) && visible.includes(el)).sort(compare);
+            if (grid) grid.append(...own);
+            g.classList.toggle('hidden', own.length === 0);
+          }
+          // Year sections: newest year first unless sorting oldest first.
+          const ordered = [...groups].sort((a, b) => {
+            const ya = Number(a.querySelector('h2')?.textContent || 0);
+            const yb = Number(b.querySelector('h2')?.textContent || 0);
+            return state.sort === 'oldest' ? ya - yb : yb - ya;
+          });
+          const parent = groups[0].parentElement;
+          if (parent) ordered.forEach((g) => parent.appendChild(g));
+        } else {
+          const grid = items[0]?.parentElement;
+          if (grid) grid.append(...[...visible].sort(compare));
+        }
+        empty?.classList.toggle('hidden', visible.length > 0);
+        document.dispatchEvent(new CustomEvent('masonry:relayout'));
+      }
+
+      function paintChip(chip: HTMLButtonElement, on: boolean) {
+        chip.classList.toggle('bg-brick', on);
+        chip.classList.toggle('text-white', on);
+        chip.classList.toggle('bg-paper', !on);
+        chip.classList.toggle('text-ink', !on);
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+
+      search?.addEventListener('input', () => {
+        state.query = search.value;
+        render();
+      });
+      sort?.addEventListener('change', () => {
+        state.sort = sort.value;
+        render();
+      });
+      year?.addEventListener('change', () => {
+        state.year = year.value;
+        render();
+      });
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const key = chip.dataset.tag !== undefined ? 'tags' : 'series';
+          const value = chip.dataset.tag ?? chip.dataset.series ?? '';
+          if (state[key].has(value)) state[key].delete(value);
+          else state[key].add(value);
+          paintChip(chip, state[key].has(value));
+          render();
+        });
+      });
+      reset?.addEventListener('click', () => {
+        state.query = '';
+        state.tags.clear();
+        state.series.clear();
+        state.year = '';
+        state.sort = 'newest';
+        if (search) search.value = '';
+        if (year) year.value = '';
+        if (sort) sort.value = 'newest';
+        chips.forEach((c) => paintChip(c, false));
+        render();
+      });
+
+      if (root.dataset.categoryTabs === '1') render();
+    });
+  }
+  setupNotesBrowsers();
+  document.addEventListener('astro:page-load', setupNotesBrowsers);
+</script>

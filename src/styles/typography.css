@@ -365,3 +365,101 @@
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.5vw, 1.875rem);
 }
+
+/* ---------- Collapsible sub-article lists on collection index pages ---------- */
+.prose .collection-fold {
+  margin-top: 0.9em;
+}
+
+.prose .collection-fold__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--forest);
+  background: color-mix(in srgb, var(--mustard) 38%, #f7f3e7);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-small);
+  box-shadow: 3px 4px 0 rgba(32, 42, 32, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.prose .collection-fold__summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose .collection-fold__summary::marker {
+  content: '';
+}
+
+.prose .collection-fold__summary:hover {
+  transform: translateY(-1px);
+  box-shadow: 4px 5px 0 rgba(32, 42, 32, 0.16);
+}
+
+.prose .collection-fold__summary:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.prose .collection-fold__text--open {
+  display: none;
+}
+
+.prose .collection-fold[open] > .collection-fold__summary .collection-fold__text--open {
+  display: inline;
+}
+
+.prose .collection-fold[open] > .collection-fold__summary .collection-fold__text--closed {
+  display: none;
+}
+
+.prose .collection-fold__en {
+  display: none;
+}
+
+html[lang='en'] .prose .collection-fold__zh {
+  display: none;
+}
+
+html[lang='en'] .prose .collection-fold__en {
+  display: inline;
+}
+
+.prose .collection-fold__chevron {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2.5px solid var(--forest);
+  border-bottom: 2.5px solid var(--forest);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.2s ease;
+}
+
+.prose .collection-fold[open] > .collection-fold__summary .collection-fold__chevron {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+
+.prose .collection-fold__body {
+  margin-top: 0.9rem;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 3px dashed color-mix(in srgb, var(--line) 60%, transparent);
+}
+
+.prose .collection-fold__body > * + * {
+  margin-top: 1.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose .collection-fold__summary,
+  .prose .collection-fold__chevron {
+    transition: none;
+  }
+}

@@ -5,6 +5,7 @@ date: "2025-12-11"
 tags:
   - "finalreport"
 image: "/images/covers/2025-12-11-weaponized-interdependence-zh.jpg"
+category: "essay"
 ---
 ### 摘要
 

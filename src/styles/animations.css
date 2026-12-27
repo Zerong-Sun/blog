@@ -72,7 +72,8 @@
 
 [data-assemble] {
   opacity: 0;
-  transform: translateY(16px) rotate(-0.8deg);
+  /* No pre-reveal rotation: a rotated full-width section widened the page by a few px. */
+  transform: translateY(16px);
   transition:
     opacity 0.5s ease,
     transform 0.5s ease;

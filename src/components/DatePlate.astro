@@ -5,11 +5,15 @@ interface Props {
   date: string;
   location?: string;
   readingMinutes?: number;
+  /** Overrides the default "分钟阅读" / "min read" suffix, e.g. for collections. */
+  readingLabel?: string;
   locale?: Locale;
   class?: string;
+  /** Card uses the blue sign background; metadata needs a light colour there. */
+  onSign?: boolean;
 }
 
-const { date, location, readingMinutes, locale = 'zh', class: className } = Astro.props;
+const { date, location, readingMinutes, readingLabel, locale = 'zh', class: className, onSign = false } = Astro.props;
 const ui = t(locale);
 ---
 
@@ -17,7 +21,7 @@ const ui = t(locale);
   <span class="metal-plate">{date}</span>
   {
     location && (
-      <span class="inline-flex items-center gap-1 font-ui text-xs font-semibold text-ink-muted border border-line rounded-small px-2 py-0.5 bg-paper">
+      <span class:list={['date-plate__location inline-flex items-center gap-1 font-ui text-xs font-semibold border border-line rounded-small px-2 py-0.5 bg-paper', onSign ? 'text-forest' : 'text-ink-muted']}>
         <span aria-hidden="true">⌖</span>
         {location}
       </span>
@@ -25,7 +29,9 @@ const ui = t(locale);
   }
   {
     readingMinutes != null && (
-      <span class="font-ui text-xs text-ink-muted">{readingMinutes} {ui.notes.readingTime}</span>
+      <span class:list={['date-plate__reading font-ui text-xs font-medium', onSign ? 'text-white/95' : 'text-ink-muted']}>
+        {readingLabel ? (readingLabel + ' ') : ''}{readingMinutes} {ui.notes.readingTime}
+      </span>
     )
   }
 </div>

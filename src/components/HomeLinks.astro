@@ -1,0 +1,62 @@
+---
+import { projects } from '../lib/projects';
+import { friends } from '../lib/friends';
+import { localePath, t, type Locale } from '../lib/locale';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+const zh = locale === 'zh';
+const project = projects[0];
+---
+
+<section class="container-page section-pad pt-0" data-assemble aria-label={zh ? '项目与友链' : 'Projects and friends'}>
+  <div class="grid gap-6 md:grid-cols-2" data-stagger data-assemble>
+    <a
+      href={localePath(locale, '/projects/')}
+      class="home-sticker home-sticker--project card-irregular card-irregular--paper relative block px-6 py-5 rotate-[-0.6deg] hover:rotate-0 transition-transform"
+    >
+      <span class="photo-frame__tape home-sticker__tape" aria-hidden="true" />
+      <p class="font-ui text-[11px] font-bold uppercase tracking-wider text-brick">{ui.nav.projects}</p>
+      <p class="font-display text-xl md:text-2xl font-semibold mt-1">
+        {project ? project.title[locale] : ui.projects.title}
+      </p>
+      <p class="text-sm text-ink-muted leading-relaxed mt-2">{ui.projects.description}</p>
+      <span class="inline-block mt-3 font-ui text-sm font-semibold text-sky">{ui.projects.open} →</span>
+    </a>
+
+    <a
+      href={localePath(locale, '/friends/')}
+      class="home-sticker home-sticker--friends card-irregular card-irregular--paper relative block px-6 py-5 rotate-[0.5deg] hover:rotate-0 transition-transform"
+    >
+      <span class="photo-frame__tape home-sticker__tape" aria-hidden="true" />
+      <p class="font-ui text-[11px] font-bold uppercase tracking-wider text-teal">{ui.nav.friends}</p>
+      <p class="font-display text-xl md:text-2xl font-semibold mt-1">{ui.friends.title}</p>
+      <p class="text-sm text-ink-muted leading-relaxed mt-2">
+        {friends.map((f) => f.name).join(' · ')}
+      </p>
+      <span class="inline-block mt-3 font-ui text-sm font-semibold text-sky">{ui.friends.visit} →</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .home-sticker {
+    border: 2px solid var(--ink);
+    box-shadow: 4px 5px 0 rgba(32, 42, 32, 0.12);
+  }
+  .home-sticker--project {
+    background: #f3e6b8;
+  }
+  .home-sticker--friends {
+    background: #d5ecee;
+  }
+  .home-sticker__tape {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+  }
+</style>
